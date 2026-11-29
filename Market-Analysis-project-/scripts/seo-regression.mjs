@@ -148,6 +148,9 @@ const sitemapPaths = new Set([...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].ma
 
 const inbound = new Map();
 const noindexRoutes = new Set(rows.filter((row) => /noindex/i.test(row.robots)).map((row) => row.route));
+const sitemapNoindexStockRoutes = [...sitemapPaths].filter(
+  (route) => /^\/stocks\/[a-z0-9.\-_]+$/.test(route) && noindexRoutes.has(route)
+);
 const knownRoutes = new Set([
   ...rows.map((row) => row.route),
   '/api/region',
@@ -190,6 +193,7 @@ ok('indexable rendered routes use self-referencing canonicals', badCanonical.len
 
 ok('no internal links point to missing rendered routes', brokenLinks.length === 0, JSON.stringify(brokenLinks));
 ok('no internal links point to noindexed stock pages', linksToNoindexStock.length === 0, JSON.stringify(linksToNoindexStock));
+ok('sitemap excludes noindexed stock pages', sitemapNoindexStockRoutes.length === 0, sitemapNoindexStockRoutes.join(','));
 ok('analysis route has at least one internal inbound link', (inbound.get('/analysis') || 0) > 0, `${inbound.get('/analysis') || 0}`);
 
 const zeroInboundSitemapRoutes = [...sitemapPaths].filter((route) => !inbound.get(route) && !noindexRoutes.has(route));
