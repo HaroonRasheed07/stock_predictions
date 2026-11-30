@@ -189,6 +189,7 @@ check('all three sections consume one provider and only wait when no snapshot ex
   const marketRead = read('src/components/home/MarketRead.tsx');
   const scanTabs = read('src/components/home/ScanTabs.tsx');
   const heatmap = read('src/components/home/Heatmap.tsx');
+  const status = read('src/components/home/SnapshotStatus.tsx');
   assert.match(page, /MarketSnapshotProvider initial=\{home\.marketSnapshot\}/);
   assert.match(page, /<ScanTabs \/>/);
   assert.match(page, /<Heatmap \/>/);
@@ -200,6 +201,8 @@ check('all three sections consume one provider and only wait when no snapshot ex
   assert.doesNotMatch(marketRead, /Updating snapshot/);
   assert.doesNotMatch(scanTabs, /syncing for this snapshot/);
   assert.doesNotMatch(heatmap, /The heatmap updates with each scan/);
+  assert.doesNotMatch(status, /Cached snapshot/);
+  assert.match(status, /Refresh failed · last snapshot kept/);
 });
 
 check('backend composite endpoint and last-good cache exist', () => {

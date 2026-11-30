@@ -30,19 +30,23 @@ export function SnapshotStatus({ compact = false }: { compact?: boolean }) {
 
   const state = snapshot.refreshFailed
     ? { label: 'Refresh failed · last snapshot kept', tone: 'border-warning/30 bg-warning/10 text-warning' }
-    : snapshot.isStale
-      ? { label: 'Cached snapshot', tone: 'border-warning/30 bg-warning/10 text-warning' }
-      : refreshing
-        ? { label: 'Refreshing', tone: 'border-border/60 bg-muted/40 text-muted-foreground' }
+    : refreshing
+      ? { label: 'Refreshing', tone: 'border-border/60 bg-muted/40 text-muted-foreground' }
+      : snapshot.isStale
+        ? null
         : { label: 'Snapshot available', tone: 'border-success/30 bg-success/10 text-success' };
+
+  if (!state && compact) return null;
 
   return (
     <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground" aria-live="polite">
       {!compact && updated && <span>{updated}</span>}
-      <span className={`rounded-full border px-2 py-0.5 text-[11px] font-medium flex items-center gap-1 ${state.tone}`}>
-        {refreshing && <RefreshCw className="h-3 w-3 animate-spin" aria-hidden="true" />}
-        {state.label}
-      </span>
+      {state && (
+        <span className={`rounded-full border px-2 py-0.5 text-[11px] font-medium flex items-center gap-1 ${state.tone}`}>
+          {refreshing && <RefreshCw className="h-3 w-3 animate-spin" aria-hidden="true" />}
+          {state.label}
+        </span>
+      )}
       {snapshot.refreshFailed && (
         <button
           type="button"
