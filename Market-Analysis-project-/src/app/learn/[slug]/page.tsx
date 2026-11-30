@@ -6,6 +6,8 @@ import Image from 'next/image';
 import { ArrowRight, LineChart, Wrench } from 'lucide-react';
 import { SITE_URL, SITE_NAME } from '@/lib/seo';
 import { getArticle, getArticleCover, getAllArticleSlugs, type LearnContentBlock } from '@/lib/learn-articles';
+import { AtrLearningVisual } from '@/components/learn/AtrLearningVisual';
+import { AtrPositionCalculator } from '@/components/learn/AtrPositionCalculator';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -220,7 +222,7 @@ export default async function LearnArticlePage({ params }: PageProps) {
   };
 
   const faqStructuredData =
-    article.content.faq && article.content.faq.length > 0
+    article.faqSchema !== false && article.content.faq && article.content.faq.length > 0
       ? {
           '@context': 'https://schema.org',
           '@type': 'FAQPage',
@@ -387,6 +389,8 @@ export default async function LearnArticlePage({ params }: PageProps) {
                 {section.blocks?.map((block, bi) => (
                   <ContentBlockView key={bi} block={block} />
                 ))}
+                {section.visual && <AtrLearningVisual kind={section.visual} />}
+                {section.calculator && <AtrPositionCalculator />}
               </section>
             ))}
 

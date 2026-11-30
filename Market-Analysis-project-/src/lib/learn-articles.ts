@@ -34,6 +34,8 @@ export interface LearnArticle {
   resources?: Array<{ href: string; label: string; external?: boolean }>;
   /** Publisher note (bold heading + paragraphs) rendered after the disclaimer. */
   aboutNote?: { heading: string; paragraphs: string[] };
+  /** Some articles display FAQs without using FAQPage structured data. */
+  faqSchema?: boolean;
   content: {
     /** Lead paragraph rendered above the first section. */
     intro?: string;
@@ -42,6 +44,8 @@ export interface LearnArticle {
     sections: Array<{
       heading: string;
       content: string;
+      visual?: 'volatility' | 'stop-loss';
+      calculator?: boolean;
       /** Additional paragraphs, each rendered as its own block. */
       paragraphs?: string[];
       /** Ordered or bulleted list rendered after the paragraphs. */
@@ -362,12 +366,12 @@ const articles: Record<string, LearnArticle> = {
     description: 'ATR (Average True Range) measures market volatility by calculating the average range between high and low prices. Learn how ATR works and why volatility matters.',
     h1: 'What Is ATR? Average True Range Explained',
     publishedAt: '2026-02-05',
-    updatedAt: '2026-11-24',
+    updatedAt: '2026-11-30',
     author: 'Haroon Rasheed',
     readingTime: '8 min',
     tags: ['ATR', 'volatility', 'range', 'technical indicators'],
     relatedTickers: ['TSLA', 'NVDA', 'AAPL'],
-    relatedArticles: ['what-are-bollinger-bands', 'what-is-stock-volatility', 'how-to-analyze-stock-risk', 'what-is-technical-analysis'],
+    relatedArticles: ['how-to-use-atr-stop-loss-position-sizing', 'what-are-bollinger-bands', 'what-is-stock-volatility', 'how-to-analyze-stock-risk', 'what-is-technical-analysis'],
     toolLinks: [
       { href: '/markets/stock/technical', label: 'See ATR in the expected range on technical analysis' },
       { href: '/markets/brief', label: 'Open the research brief with risk scoring' },
@@ -404,7 +408,7 @@ const articles: Record<string, LearnArticle> = {
           heading: 'How to Use ATR',
           content: 'ATR is primarily used for volatility assessment and risk management, not for generating buy or sell signals.',
           subsections: [
-            { heading: 'Stop-Loss Placement', content: 'Traders often use ATR to set stop-loss distances. A common approach is placing stops 1.5x or 2x ATR away from the entry price, which accounts for normal price fluctuations.' },
+            { heading: 'Stop-Loss Placement', content: 'Traders often use ATR to set stop-loss distances. A common approach is placing stops 1.5x or 2x ATR away from the entry price, which accounts for normal price fluctuations. For formulas, worked examples and position sizing, see the [ATR stop-loss and position-sizing guide](/learn/how-to-use-atr-stop-loss-position-sizing).' },
             { heading: 'Position Sizing', content: 'ATR helps determine position size based on risk tolerance. Higher ATR means larger price swings, which may warrant smaller positions to maintain consistent risk levels.' },
             { heading: 'Worked example: ATR-based position sizing (illustrative)', content: 'The logic is mechanical: decide how much money you are willing to lose on the trade, divide by the stop distance, and the answer is how many shares you can buy. Suppose a $10,000 account risks 1% per trade ($100), the stock\'s ATR is $2.15, and the stop sits 1.5 × ATR below entry: stop distance = 1.5 × 2.15 = $3.23 per share. Shares = $100 ÷ $3.23 ≈ 31 shares. If the stock were twice as volatile (ATR $4.30), the same risk budget buys ≈ 15 shares — the position shrinks automatically as volatility grows. The numbers here are hypothetical and for learning only.' },
             { heading: 'Volatility Assessment', content: 'Comparing current ATR to historical ATR shows whether volatility is expanding or contracting. Expanding ATR may signal increasing uncertainty; contracting ATR may signal consolidation.' },
@@ -423,6 +427,260 @@ const articles: Record<string, LearnArticle> = {
         { question: 'What is a good ATR value?', answer: 'There is no universally "good" ATR value. ATR is relative—a $5 ATR might be high for a stable utility stock but low for a volatile tech stock. Compare ATR to the stock\'s price and historical ATR levels.' },
         { question: 'What is ATR% and when should I use it?', answer: 'ATR% is ATR divided by the current price, multiplied by 100. Use it whenever you compare volatility between stocks (or any securities at different price levels), because raw ATR in dollars scales with the share price. StockVantex scores the 14-day ATR/price ratio from below 1% (low) to above 5% (high).' },
         { question: 'Does a rising ATR mean the price will fall?', answer: 'No. A rising ATR only means daily ranges are widening — it applies to upside moves as much as downside ones, and it says nothing about direction. Combine ATR with trend and momentum indicators if you need directional context.' },
+      ],
+    },
+  },
+  'how-to-use-atr-stop-loss-position-sizing': {
+    slug: 'how-to-use-atr-stop-loss-position-sizing',
+    title: 'How to Use ATR to Set Stop Loss and Position Size',
+    description: 'Learn how to use Average True Range (ATR) to calculate stop losses, determine position size, manage stock volatility and build a structured risk-management strategy.',
+    h1: 'How to Use ATR to Set Stop Loss and Calculate Position Size in Stock Trading',
+    publishedAt: '2026-11-30',
+    updatedAt: '2026-11-30',
+    author: 'Haroon Rasheed',
+    readingTime: '11 min',
+    tags: ['technical analysis', 'risk management', 'ATR', 'position sizing'],
+    relatedTickers: ['AAPL', 'NVDA', 'AMD'],
+    relatedArticles: [
+      'what-is-atr',
+      'technical-indicators-rsi-macd-moving-averages',
+      'how-to-analyze-stock-risk',
+      'what-is-stock-volatility',
+      'technical-vs-fundamental-analysis',
+    ],
+    faqSchema: false,
+    toolLinks: [
+      { href: '/markets/stock/technical', label: 'Review volatility indicators in technical analysis' },
+      { href: '/methodology', label: 'Read how StockVantex calculates ATR' },
+      { href: '/disclaimer', label: 'Read the financial education disclaimer' },
+    ],
+    resources: [
+      { href: '/learn/what-is-atr', label: 'Average True Range (ATR): indicator overview' },
+      { href: '/learn/technical-indicators-rsi-macd-moving-averages', label: 'RSI, MACD and moving averages' },
+      { href: '/learn/technical-vs-fundamental-analysis', label: 'Technical analysis vs. fundamental analysis' },
+      { href: '/stocks/aapl', label: 'Apple stock research page' },
+      { href: '/stocks/nvda', label: 'NVIDIA stock research page' },
+      { href: 'https://www.fidelity.com/bin-public/060_www_fidelity_com/documents/AverageTrueRange.pdf', label: 'Fidelity: Average True Range', external: true },
+      { href: 'https://www.schwab.com/learn/story/average-true-range-indicator-and-volatility', label: 'Charles Schwab: Average True Range and volatility', external: true },
+      { href: 'https://www.babypips.com/learn/forex/atr', label: 'BabyPips: Average True Range guide', external: true },
+      { href: 'https://www.fidelity.com/products/atp/pdf/ATPChartingIndicators.pdf', label: 'Fidelity: Technical analysis and charting indicators', external: true },
+    ],
+    content: {
+      intro: 'A stock can move several dollars in one session while another barely moves. That volatility difference matters when choosing a stop distance and share count.',
+      introParagraphs: [
+        'Average True Range (ATR) describes recent price movement in price units. It can help relate a volatility-aware stop distance to a predefined dollar-risk budget.',
+        'All prices and account figures below are hypothetical. ATR is a historical measure, not a forecast or a promise of maximum loss.',
+      ],
+      sections: [
+        {
+          heading: 'What Is Average True Range (ATR)?',
+          content: 'Average True Range, introduced by J. Welles Wilder Jr., measures price-movement magnitude over a selected number of periods without indicating direction.',
+          paragraphs: [
+            'A daily ATR of $2.50 describes a recent average true range of about $2.50 per daily period; it does not forecast tomorrow’s move or provide a trade signal. Daily and weekly ATR readings describe different timeframes.',
+            'For indicator background, see the [ATR overview](/learn/what-is-atr).',
+          ],
+        },
+        {
+          heading: 'How ATR Is Calculated',
+          content: 'ATR is calculated in two stages: measure True Range (TR) for each period, then average or smooth those readings. Including the previous close captures gaps between sessions.',
+          subsections: [
+            {
+              heading: 'True Range formula and numerical example',
+              content: 'True Range is the largest of these three values:',
+              list: {
+                items: [
+                  'Current high − current low',
+                  'Absolute value of (current high − previous close)',
+                  'Absolute value of (current low − previous close)',
+                ],
+              },
+              afterList: 'If the previous close is $100, current high $106, and low $102, the values are $4, $6, and $2. True Range is $6; high minus low alone would miss the gap.',
+            },
+            {
+              heading: 'Wilder’s 14-period ATR smoothing',
+              content: 'Wilder’s 14-period method seeds ATR with the average of the first 14 True Range values. Each later reading uses the previous ATR and latest True Range:',
+              paragraphs: [
+                '**Current ATR = [(Previous ATR × 13) + Current TR] / 14**',
+                'With a previous ATR of $2.00 and current TR of $4.80: [(2.00 × 13) + 4.80] / 14 = $2.20. Wilder’s smoothing gives recent ranges more weight while retaining earlier influence.',
+                'Platforms differ: StockVantex currently uses a 14-period simple average, as documented in its [methodology](/methodology). Confirm a platform’s convention and timeframe before reusing its ATR reading.',
+              ],
+            },
+          ],
+          visual: 'volatility',
+        },
+        {
+          heading: 'How to Use ATR to Set a Stop Loss',
+          content: 'An ATR stop calculates a distance from entry using recent volatility. It is a planning method, not a guaranteed exit or proof that a trade idea is invalid.',
+          list: {
+            items: [
+              'Long position: Stop price = Entry price − (ATR × multiplier).',
+              'Short position: Stop price = Entry price + (ATR × multiplier).',
+            ],
+          },
+          subsections: [
+            {
+              heading: 'Worked example: a long stop',
+              content: 'With a hypothetical $100 entry, $2.50 ATR, and 1.5 multiplier, distance is $3.75 and the long stop is $96.25. This calculation does not predict where price will trade.',
+            },
+            {
+              heading: 'Comparing common ATR multipliers',
+              content: 'The multiplier sets distance for a given ATR. These are arithmetic examples, not universally optimal settings.',
+              table: {
+                headers: ['Multiplier', 'Distance when ATR = $2.50', 'Illustrative long stop from $100'],
+                rows: [
+                  ['1.0 × ATR', '$2.50', '$97.50'],
+                  ['1.5 × ATR', '$3.75', '$96.25'],
+                  ['2.0 × ATR', '$5.00', '$95.00'],
+                  ['3.0 × ATR', '$7.50', '$92.50'],
+                ],
+              },
+              afterList: 'A tight stop may be reached by ordinary price noise; a wider one raises risk per share. With a fixed dollar-risk budget, reduce position size as the stop widens. Consider timeframe, price structure, liquidity, and exit rationale.',
+            },
+          ],
+          paragraphs: [
+            'A stop order does not guarantee execution at its trigger. Gaps or thin trading can produce a worse fill, so planned stop risk is an estimate, not a hard ceiling.',
+            'Use an ATR timeframe that corresponds to the trading plan: a daily range may not describe the noise of a short intraday trade, while an intraday ATR may not reflect a multiweek holding period. ATR also changes as new bars enter the calculation, so a stop method should state whether the input is fixed at entry or recalculated.',
+          ],
+          visual: 'stop-loss',
+        },
+        {
+          heading: 'How to Calculate Position Size Using ATR',
+          content: 'Position size connects stop distance with the chosen account risk. Set the budget first; do not keep the same share count when the stop changes.',
+          list: {
+            items: [
+              'Maximum dollar risk = account balance × risk percentage.',
+              'Risk per share for a long position = entry price − stop price.',
+              'Maximum whole shares = maximum dollar risk ÷ risk per share, rounded down.',
+            ],
+          },
+          subsections: [
+            {
+              heading: 'Worked example: $10,000 account and 0.5% risk budget',
+              content: 'For a hypothetical $10,000 account and 0.5% budget, maximum dollar risk is $50. With a $100 entry, $2.50 ATR, and 1.5 multiplier, distance is $3.75 and the long stop is $96.25.',
+              paragraphs: [
+                'Risk per share is $3.75, so $50 ÷ $3.75 = 13.33 shares. Round down to 13 whole shares: planned risk is 13 × $3.75 = $48.75 before costs or execution differences. The 0.5% is illustrative, not personal guidance.',
+                'For a short position, use the distance from entry to the stop above it. Sizing does not remove gap risk or correlated exposure.',
+                'A real plan may need to reserve additional capacity for commissions, spread, partial fills, and other open positions. Maximum share size can also be limited by available buying power or account rules. These factors can reduce the quantity below the arithmetic result; they do not justify increasing it beyond the selected risk budget.',
+              ],
+            },
+          ],
+          calculator: true,
+        },
+        {
+          heading: 'Comparing Two Stocks With Different ATR Values',
+          content: 'With the same multiplier, a larger dollar ATR widens the stop. Keeping the risk budget constant reduces share count.',
+          table: {
+            headers: ['Illustrative measure', 'Stock A', 'Stock B'],
+            rows: [
+              ['Entry price', '$100', '$100'],
+              ['ATR', '$1.50', '$4.00'],
+              ['Stop distance at 1.5 × ATR', '$2.25', '$6.00'],
+              ['Long stop price', '$97.75', '$94.00'],
+              ['Maximum whole shares with $50 risk budget', '22', '8'],
+              ['Planned risk at stop', '$49.50', '$48.00'],
+            ],
+          },
+          afterList: 'Assumptions: same entry, $50 budget, whole shares, and no fees or slippage. Stock B’s wider stop means fewer shares. For different share prices, compare ATR percentage rather than raw ATR.',
+          paragraphs: [
+            'The share counts are rounded down so the planned risk does not exceed $50 under the stated assumptions. They are not suggested allocations for real Stock A or Stock B securities.',
+          ],
+        },
+        {
+          heading: 'Combining ATR With Support and Resistance',
+          content: 'ATR measures movement magnitude; support and resistance mark areas where price previously paused or reversed. Combining them does not make either certain.',
+          paragraphs: [
+            'At $100 with ATR $2 and multiplier 1.5, the calculated stop is $97. If support is near $96, a trader might assess a stop below it, such as $95.50. That creates $4.50 risk per share; a $50 budget allows 11 whole shares, not 16 at a $3 distance.',
+            'Support is an estimate, not a barrier. Recalculate size if the stop changes. For related indicators, see [RSI, MACD and moving averages](/learn/technical-indicators-rsi-macd-moving-averages).',
+          ],
+        },
+        {
+          heading: 'Using ATR as a Trailing Stop',
+          content: 'A trailing stop follows favorable movement. One illustrative long formula is: candidate stop = highest price since entry − (current ATR × multiplier).',
+          paragraphs: [
+            'If the high since entry is $110, ATR is $2, and the multiplier is 2, the candidate is $106. A long-stop rule may keep the greater of the prior stop and new candidate; define the update rule in advance.',
+            'A rising ATR can lower a new candidate. A ratchet rule does not guarantee a fill or profit. Short-position logic is reversed.',
+          ],
+        },
+        {
+          heading: 'Limitations and Common ATR Stop-Loss Mistakes',
+          content: 'ATR cannot remove market risk. Avoid treating a historical measure as a forecast or a planned stop as a guaranteed loss limit.',
+          subsections: [
+            {
+              heading: 'Treating ATR as a direction signal',
+              content: 'Rising ATR means ranges are widening, not that price must fall. Volatility can expand in rallies or declines. Use separate analysis for direction; past-data indicators can lag.',
+            },
+            {
+              heading: 'Using the same stop distance for every stock',
+              content: 'A fixed dollar distance can be tiny for one stock and wide for another. ATR adapts to recent ranges, but selecting a multiple still requires judgment; none suits every market or timeframe.',
+            },
+            {
+              heading: 'Keeping share size unchanged after widening a stop',
+              content: 'A wider stop increases risk per share and, without reducing shares, total planned risk. Recalculate when entry, ATR, multiplier, or stop changes.',
+            },
+            {
+              heading: 'Assuming stop orders guarantee the exit price',
+              content: 'A stop-market order can execute below a long stop after a gap. A stop-limit order may not fill. Liquidity, spreads, halts, and news can affect execution.',
+            },
+          ],
+          afterList: 'ATR does not cover fundamentals, concentration, correlated holdings, events, or personal circumstances. See the [risk-analysis guide](/learn/how-to-analyze-stock-risk) and [technical-versus-fundamental analysis guide](/learn/technical-vs-fundamental-analysis).',
+        },
+        {
+          heading: 'ATR as a Percentage of Stock Price',
+          content: 'Raw ATR is in currency units, so it is hard to compare stocks at different prices. ATR percentage provides relative context:',
+          paragraphs: [
+            '**ATR Percentage = (ATR / Current Stock Price) × 100**',
+            'At $100 with ATR $2, ATR percentage is 2%; at $20, the same ATR is 10%. The same dollar range can therefore represent very different relative movement.',
+            'This is historical movement, not future return or total risk. Compare consistent currencies, sources, and timeframes. A sudden event can make recent ATR unrepresentative of the next session. See the [stock-volatility guide](/learn/what-is-stock-volatility) for other measures.',
+          ],
+        },
+        {
+          heading: 'A Practical ATR-Based Risk-Management Checklist',
+          content: 'Before using an ATR stop in a hypothetical plan, work through a consistent sequence:',
+          list: {
+            ordered: true,
+            items: [
+              'Choose a stock and a timeframe that matches the analysis.',
+              'Confirm the ATR period and calculation convention used by the charting platform.',
+              'Review whether recent volatility is rising, falling, or unusually event-driven.',
+              'Identify the technical level or condition that would make the trade idea invalid.',
+              'Choose a stop method and multiplier for a reason; do not assume one multiple is universally correct.',
+              'Set a dollar-risk budget before deciding the share count.',
+              'Calculate the actual distance from entry to stop and round whole-share size down.',
+              'Consider fees, spread, liquidity, gaps, and other open positions.',
+              'Recalculate if the entry, stop, ATR, or risk budget changes.',
+              'Evaluate a method on suitable historical data before relying on it in live markets.',
+            ],
+          },
+          afterList: 'A checklist makes assumptions visible; it cannot make outcomes certain, but helps catch risk changes when stop distance changes.',
+        },
+        {
+          heading: 'Conclusion',
+          content: 'ATR can translate recent volatility into a stop distance, which can then be related to a predefined risk budget. The value is in consistent arithmetic, not a particular multiplier.',
+          paragraphs: [
+            'Use ATR alongside price structure and broader research. It does not forecast direction, guarantee a fill, or make a strategy profitable.',
+            'Explore research pages for [Apple](/stocks/aapl), [NVIDIA](/stocks/nvda), or [AMD](/stocks/amd); the examples here are not current prices or signals for those companies.',
+          ],
+        },
+        {
+          heading: 'Financial Disclaimer',
+          content: 'Educational information only; not investment, financial, tax, or legal advice, and not a recommendation to buy or sell. Examples are hypothetical. Trading risks include losses beyond planned amounts due to gaps, slippage, liquidity, and changing markets. Consider your circumstances and consult a qualified professional where appropriate.',
+        },
+      ],
+      keyTakeaways: [
+        'ATR measures historical price movement, not direction or a future price target.',
+        'True Range includes the current high-low range and gaps from the previous close.',
+        'Wilder smoothing and StockVantex’s 14-period simple average are different ATR conventions.',
+        'Link stop distance to a dollar-risk budget; stop orders do not guarantee a fill price.',
+      ],
+      limitations: 'ATR is backward-looking and cannot predict future price direction, volatility, or stop execution. The examples and calculator are educational, hypothetical illustrations. Planned risk may differ from realized loss because of gaps, slippage, fees, liquidity, and other market conditions.',
+      faq: [
+        { question: 'What is the best ATR multiplier for a stop loss?', answer: 'There is no universal best. The choice depends on the stock, timeframe, structure, and method; a wider stop raises risk per share.' },
+        { question: 'Is ATR 14 good for stock trading?', answer: 'Fourteen periods is common, not mandatory. Match the period to your timeframe and check the platform’s ATR calculation.' },
+        { question: 'Can ATR be used for long-term investing?', answer: 'It can describe historical movement on longer timeframes, but does not assess valuation, business quality, or personal objectives.' },
+        { question: 'Does a higher ATR mean a stock is riskier?', answer: 'It means larger historical ranges in price units. Compare ATR percentage across different share prices; volatility is only one risk dimension.' },
+        { question: 'Can ATR predict stock prices?', answer: 'No. ATR measures the magnitude of past ranges and does not indicate whether a stock will rise or fall.' },
+        { question: 'How do I calculate position size using ATR?', answer: 'Multiply ATR by the chosen multiplier, divide the dollar-risk budget by risk per share, and round down. Account for costs and uncertain execution.' },
+        { question: 'Are ATR stops better than fixed-percentage stops?', answer: 'Neither is universally better. ATR uses recent absolute ranges; percentage stops use a fixed relative distance. Both have limitations.' },
       ],
     },
   },
@@ -638,12 +896,12 @@ const articles: Record<string, LearnArticle> = {
     description: 'Stock risk analysis involves evaluating multiple factors including volatility, trend stability, and market conditions. Learn the key dimensions of stock risk assessment.',
     h1: 'How to Analyze Stock Risk?',
     publishedAt: '2026-03-05',
-    updatedAt: '2026-09-01',
+    updatedAt: '2026-11-30',
     author: 'Haroon Rasheed',
     readingTime: '7 min',
     tags: ['risk analysis', 'volatility', 'risk management', 'stock analysis'],
     relatedTickers: ['AAPL', 'JPM', 'TSLA'],
-    relatedArticles: ['what-is-stock-volatility', 'what-is-atr', 'how-to-analyze-a-stock', 'how-to-research-a-stock-before-buying'],
+    relatedArticles: ['how-to-use-atr-stop-loss-position-sizing', 'what-is-stock-volatility', 'what-is-atr', 'how-to-analyze-a-stock', 'how-to-research-a-stock-before-buying'],
     content: {
       intro: 'Analyzing stock risk involves evaluating multiple dimensions of uncertainty. No single metric captures all risk. Effective risk analysis combines volatility measures, trend stability assessment, market conditions, and fundamental factors to build a comprehensive picture of potential downside.',
       sections: [
@@ -651,7 +909,7 @@ const articles: Record<string, LearnArticle> = {
           heading: 'Key Risk Dimensions',
           content: 'Stock risk can be evaluated through several complementary lenses.',
           subsections: [
-            { heading: 'Volatility Risk', content: 'How much does the stock price typically fluctuate? Measured by historical volatility, ATR, and Bollinger Band width.' },
+            { heading: 'Volatility Risk', content: 'How much does the stock price typically fluctuate? Measured by historical volatility, ATR, and Bollinger Band width. See the [ATR stop-loss and position-sizing guide](/learn/how-to-use-atr-stop-loss-position-sizing) for worked volatility-based risk calculations.' },
             { heading: 'Trend Risk', content: 'Is the stock in a stable trend or choppy conditions? A stock in a clear trend may have directional risk; a stock in choppy conditions may have whipsaw risk.' },
             { heading: 'Drawdown Risk', content: 'How large has the stock\'s recent peak-to-trough decline been? Maximum drawdown indicates historical worst-case loss scenarios.' },
             { heading: 'Market Risk', content: 'How sensitive is the stock to overall market movements? Stocks with high beta tend to amplify market moves—both up and down.' },
