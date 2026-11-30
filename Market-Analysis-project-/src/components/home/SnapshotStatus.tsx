@@ -32,9 +32,7 @@ export function SnapshotStatus({ compact = false }: { compact?: boolean }) {
     ? { label: 'Refresh failed · last snapshot kept', tone: 'border-warning/30 bg-warning/10 text-warning' }
     : refreshing
       ? { label: 'Refreshing', tone: 'border-border/60 bg-muted/40 text-muted-foreground' }
-      : snapshot.isStale
-        ? null
-        : { label: 'Snapshot available', tone: 'border-success/30 bg-success/10 text-success' };
+      : null;
 
   if (!state && compact) return null;
 

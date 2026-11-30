@@ -202,6 +202,7 @@ check('all three sections consume one provider and only wait when no snapshot ex
   assert.doesNotMatch(scanTabs, /syncing for this snapshot/);
   assert.doesNotMatch(heatmap, /The heatmap updates with each scan/);
   assert.doesNotMatch(status, /Cached snapshot/);
+  assert.doesNotMatch(status, /Snapshot available/);
   assert.match(status, /Refresh failed · last snapshot kept/);
 });
 
