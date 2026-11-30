@@ -51,8 +51,7 @@ export function LayoutWrapper({ children }: { children: ReactNode }) {
   useEffect(() => {
     try {
       if (!localStorage.getItem('insightforge-theme')) {
-        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        useThemeStore.getState().setTheme(prefersDark ? 'dark' : 'light');
+        useThemeStore.getState().setTheme('dark');
       }
     } catch {
       // Storage blocked — the pre-paint script already applied a theme.

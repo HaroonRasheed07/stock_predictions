@@ -83,7 +83,7 @@ export default function RootLayout({
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "(function(){var dark=true;try{var raw=localStorage.getItem('insightforge-theme');var t=raw?(JSON.parse(raw).state||{}).theme:null;if(t==='light'||t==='dark'){dark=t==='dark';}else{dark=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)').matches:true;}}catch(e){try{dark=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)').matches:true;}catch(e2){dark=true;}}document.documentElement.classList.toggle('dark',dark);try{if(localStorage.getItem('sv-analytics-consent')||(navigator.globalPrivacyControl===true)){document.documentElement.setAttribute('data-sv-hide-consent','');}}catch(e3){}})();",
+              "(function(){var dark=true;try{var raw=localStorage.getItem('insightforge-theme');var t=raw?(JSON.parse(raw).state||{}).theme:null;if(t==='light'||t==='dark'){dark=t==='dark';}}catch(e){}document.documentElement.classList.toggle('dark',dark);try{if(localStorage.getItem('sv-analytics-consent')||(navigator.globalPrivacyControl===true)){document.documentElement.setAttribute('data-sv-hide-consent','');}}catch(e3){}})();",
           }}
         />
         <OrganizationJsonLd />
