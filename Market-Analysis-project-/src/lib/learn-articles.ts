@@ -901,7 +901,7 @@ const articles: Record<string, LearnArticle> = {
     readingTime: '7 min',
     tags: ['risk analysis', 'volatility', 'risk management', 'stock analysis'],
     relatedTickers: ['AAPL', 'JPM', 'TSLA'],
-    relatedArticles: ['how-to-use-atr-stop-loss-position-sizing', 'what-is-stock-volatility', 'what-is-atr', 'how-to-analyze-a-stock', 'how-to-research-a-stock-before-buying'],
+    relatedArticles: ['how-to-use-atr-stop-loss-position-sizing', 'what-is-stock-volatility', 'what-is-atr', 'how-to-analyze-a-stock', 'how-to-research-a-stock-before-buying', 'how-to-read-a-financial-statement-beginner'],
     content: {
       intro: 'Analyzing stock risk involves evaluating multiple dimensions of uncertainty. No single metric captures all risk. Effective risk analysis combines volatility measures, trend stability assessment, market conditions, and fundamental factors to build a comprehensive picture of potential downside.',
       sections: [
@@ -940,7 +940,7 @@ const articles: Record<string, LearnArticle> = {
     readingTime: '9 min',
     tags: ['stock analysis', 'technical analysis', 'fundamental analysis', 'research'],
     relatedTickers: ['AAPL', 'MSFT', 'NVDA'],
-    relatedArticles: ['what-is-technical-analysis', 'what-is-stock-sentiment', 'how-to-analyze-stock-risk', 'how-treasury-yields-affect-stock-market', 'how-to-research-a-stock-before-buying'],
+    relatedArticles: ['what-is-technical-analysis', 'what-is-stock-sentiment', 'how-to-analyze-stock-risk', 'how-treasury-yields-affect-stock-market', 'how-to-research-a-stock-before-buying', 'how-to-read-a-financial-statement-beginner'],
     content: {
       intro: 'Analyzing a stock involves evaluating multiple dimensions of information—price trends, technical indicators, market sentiment, risk factors, and broader market conditions. No single approach provides a complete picture. The most effective analysis combines several evidence layers to form a comprehensive view.',
       sections: [
@@ -1084,6 +1084,262 @@ const articles: Record<string, LearnArticle> = {
       ],
     },
   },
+  'how-to-read-a-financial-statement-beginner': {
+    slug: 'how-to-read-a-financial-statement-beginner',
+    title: 'How to Read Financial Statements: A Beginner\'s Guide',
+    description: 'Learn how to read income statements, balance sheets, and cash flow statements, calculate key financial ratios, and evaluate a company\'s financial health.',
+    h1: 'How to Read Financial Statements: A Beginner\'s Guide',
+    publishedAt: '2026-12-02',
+    updatedAt: '2026-12-02',
+    author: 'Haroon Rasheed',
+    readingTime: '18 min',
+    tags: ['financial statements', 'income statement', 'balance sheet', 'cash flow', 'financial ratios', 'fundamental analysis'],
+    relatedTickers: [],
+    relatedArticles: [
+      'how-to-research-a-stock-before-buying',
+      'technical-vs-fundamental-analysis',
+      'how-to-analyze-a-stock',
+      'how-to-analyze-stock-risk',
+    ],
+    toolLinks: [
+      { href: '/learn/how-to-research-a-stock-before-buying', label: 'Use financial statements in stock research' },
+      { href: '/markets/brief', label: 'Explore the StockVantex stock brief' },
+      { href: '/learn/technical-vs-fundamental-analysis', label: 'Compare fundamental and technical analysis' },
+    ],
+    resources: [
+      { href: 'https://www.sec.gov/edgar/search/', label: 'U.S. SEC — EDGAR company filings', external: true },
+      { href: 'https://www.investor.gov/introduction-investing/investing-basics/researching-investments/reading-financial-statements', label: 'Investor.gov — Reading financial statements', external: true },
+      { href: 'https://www.ifrs.org/issued-standards/list-of-standards/ias-1-presentation-of-financial-statements/', label: 'IFRS Foundation — IAS 1, presentation of financial statements', external: true },
+      { href: '/learn/how-to-research-a-stock-before-buying', label: 'How to Research a Stock Before Buying' },
+      { href: '/learn/technical-vs-fundamental-analysis', label: 'Fundamental vs. Technical Analysis' },
+    ],
+    aboutNote: {
+      heading: 'About This Guide',
+      paragraphs: [
+        'This guide was written and maintained by Haroon Rasheed, creator of StockVantex. It explains general financial-statement concepts and uses an original fictional example for educational calculations.',
+        'The figures in the worked example do not describe a real company or security. StockVantex has not independently verified the accounting of the fictional company, and no part of this guide should be used as investment advice.',
+      ],
+    },
+    content: {
+      intro: 'Financial statements show how a company earned, spent, financed, and retained money over a reporting period. Together, they help investors assess profitability, liquidity, solvency, and cash generation.',
+      introParagraphs: [
+        'You do not need to be an accountant to begin. Start with the question each statement answers: the income statement asks whether the business generated profit, the balance sheet asks what the company owned and owed on a specific date, and the cash flow statement asks where cash came from and went.',
+        'This guide explains all three statements, shows consistent calculations using an original fictional company, and provides a practical checklist for comparing the evidence with a company\'s competitors and earlier reporting periods.',
+      ],
+      sections: [
+        {
+          heading: 'What Are Financial Statements?',
+          content: 'Financial statements are structured reports that present a company\'s financial performance and position according to applicable accounting rules. Public companies normally accompany them with management discussion, accounting notes, and disclosures of risks and significant judgments.',
+          paragraphs: [
+            'The four reports most relevant to a beginner are the income statement, balance sheet, cash flow statement, and statement of changes in shareholders\' equity. This guide focuses on the first three because they answer the most common research questions.',
+            'No statement should be read alone. A company can report net income while consuming cash, and a large asset base can coexist with short-term debt that is difficult to repay.',
+          ],
+          list: {
+            ordered: true,
+            items: [
+              'Income statement: revenue, expenses, and profit over a reporting period.',
+              'Balance sheet: assets, liabilities, and shareholders\' equity at a point in time.',
+              'Cash flow statement: operating, investing, and financing cash movements over a period.',
+              'Notes and management discussion: accounting policies, assumptions, risks, and changes not visible in headline numbers.',
+            ],
+          },
+        },
+        {
+          heading: 'How to Read an Income Statement',
+          content: 'The income statement, or statement of profit and loss, explains how a company moved from revenue to net income. Read it across multiple periods rather than treating one quarter as a trend.',
+          subsections: [
+            { heading: 'Revenue and cost of goods sold', content: 'Revenue is generally recognized when goods or services are transferred under the applicable accounting policy. Cost of goods sold contains direct product or service costs. Gross profit is revenue minus cost of goods sold, and gross profit margin = gross profit ÷ revenue × 100.' },
+            { heading: 'Operating income', content: 'Operating income shows profit from the company\'s normal operations after operating expenses such as research, marketing, administration, and depreciation. Compare operating margin = operating income ÷ revenue over time to determine whether growth is becoming more or less efficient.' },
+            { heading: 'Net income', content: 'Net income is the residual after operating costs, interest, tax, and other applicable items. Net profit margin = net income ÷ revenue × 100. Net income can include non-cash items and accounting estimates, so it does not measure cash retained in the period by itself.' },
+          ],
+          afterList: 'Look for the drivers of change: volume, price, acquisitions, cost inflation, discontinued operations, currency effects, or one-time items. An apparently improving margin may come from lower costs, but also from an unusual sale or accounting adjustment.',
+        },
+        {
+          heading: 'How to Understand a Balance Sheet',
+          content: 'A balance sheet is a snapshot at a reporting date. It follows the accounting equation: assets = liabilities + shareholders\' equity.',
+          subsections: [
+            { heading: 'Assets', content: 'Assets include cash, receivables, inventory, property, equipment, investments, and intangible assets. Current assets are expected to be realized or used within the operating cycle or 12 months under the applicable classification. Non-current assets are generally intended for longer-term use.' },
+            { heading: 'Liabilities', content: 'Liabilities are obligations to other parties, including payables, taxes, loans, bonds, and leases. Compare current liabilities with current assets to assess near-term obligations. Debt maturity matters: a small balance due immediately can be more urgent than a larger balance due several years later.' },
+            { heading: 'Shareholders\' equity', content: 'Equity is the residual amount after liabilities are deducted from assets. It includes contributed capital and retained earnings, but it is not a market valuation. Compare changes in equity with profits and distributions to the owners.' },
+          ],
+          afterList: 'The balance sheet does not show every economic strength or weakness. Internally generated brands and skilled employees may not be recognized as assets, while reported asset values can lag changing market conditions.',
+        },
+        {
+          heading: 'How to Interpret a Cash Flow Statement',
+          content: 'The cash flow statement explains changes in cash and cash equivalents by operating, investing, and financing activity. It is especially useful for checking whether reported earnings translate into cash.',
+          subsections: [
+            { heading: 'Operating cash flow', content: 'Operating cash flow (CFO) measures cash generated or used by the company\'s main business activities. Under the indirect method, it starts with net income and adjusts for non-cash expenses and changes in working capital.' },
+            { heading: 'Investing cash flow', content: 'Investing cash flow includes capital expenditure, acquisitions, asset sales, and purchases or sales of investments. Negative investing cash flow is not automatically bad for a growing company; the critical question is whether the investment is generating future economic returns.' },
+            { heading: 'Financing cash flow', content: 'Financing cash flow covers borrowing, debt repayment, share issuance or repurchase, and dividends. Repeated debt issuance or share issuance may show that operations do not fund the company\'s needs.' },
+            { heading: 'Free cash flow', content: 'A common measure is free cash flow (FCF) = operating cash flow − capital expenditures. Definitions vary, so identify a company\'s exact definition. Positive FCF can fund debt repayment, investment, dividends, or share repurchases; negative FCF can be temporary or potentially unsustainable.' },
+          ],
+        },
+        {
+          heading: 'Fictional Worked Example: Northstar Software',
+          content: 'The following figures describe Northstar Software, an imaginary company. They are a fully consistent learning example, not real market data.',
+          table: {
+            headers: ['Northstar Software — income statement', 'Year 1 amount'],
+            rows: [
+              ['Revenue', '$1,200,000'],
+              ['Cost of goods sold', '$720,000'],
+              ['Gross profit', '$480,000'],
+              ['Operating expenses', '$300,000'],
+              ['Operating income', '$180,000'],
+              ['Interest expense', '$20,000'],
+              ['Tax expense', '$60,000'],
+              ['Net income', '$100,000'],
+            ],
+          },
+          blocks: [
+            { type: 'table', headers: ['Northstar Software — balance sheet at year-end', 'Amount'], rows: [
+              ['Cash and equivalents', '$150,000'],
+              ['Accounts receivable', '$220,000'],
+              ['Inventory', '$180,000'],
+              ['Other current assets', '$50,000'],
+              ['Current assets', '$600,000'],
+              ['Property and equipment', '$200,000'],
+              ['Total assets', '$800,000'],
+              ['Accounts payable', '$120,000'],
+              ['Short-term debt', '$80,000'],
+              ['Accrued liabilities', '$50,000'],
+              ['Current liabilities', '$250,000'],
+              ['Long-term debt', '$50,000'],
+              ['Total liabilities', '$300,000'],
+              ['Shareholders\' equity', '$500,000'],
+            ] },
+            { type: 'table', headers: ['Northstar Software — cash flow statement', 'Amount'], rows: [
+              ['Net income', '$100,000'],
+              ['Depreciation and amortization', '$50,000'],
+              ['Increase in accounts receivable', '($40,000)'],
+              ['Increase in inventory', '($30,000)'],
+              ['Increase in accounts payable', '$20,000'],
+              ['Operating cash flow', '$100,000'],
+              ['Capital expenditures', '($60,000)'],
+              ['Net investing cash flow', '($60,000)'],
+              ['Debt issuance less repayments', '$30,000'],
+              ['Dividends', '($30,000)'],
+              ['Net financing cash flow', '$0'],
+              ['Net increase in cash', '$40,000'],
+            ] },
+          ],
+          paragraphs: [
+            'The cash-flow calculation reconciles to the balance sheet: net income $100,000 + non-cash D&A $50,000 − receivable increase $40,000 − inventory increase $30,000 + payable increase $20,000 = $100,000 operating cash flow. Subtracting $60,000 capital expenditure gives $40,000 free cash flow. There was no net financing cash change, so net cash increased by $40,000.',
+          ],
+        },
+        {
+          heading: 'Financial Ratio Calculations',
+          content: 'Use ratios to convert figures into comparable measures. The calculations below use the Northstar example and are illustrative rather than industry benchmarks.',
+          table: {
+            headers: ['Measure', 'Calculation', 'Northstar result', 'What it adds'],
+            rows: [
+              ['Gross profit margin', '$480,000 ÷ $1,200,000 × 100', '40.0%', 'Direct-cost profitability'],
+              ['Operating profit margin', '$180,000 ÷ $1,200,000 × 100', '15.0%', 'Core operating efficiency'],
+              ['Net profit margin', '$100,000 ÷ $1,200,000 × 100', '8.3%', 'Overall reported profitability'],
+              ['Current ratio', '$600,000 ÷ $250,000', '2.40', 'Short-term asset coverage'],
+              ['Quick ratio', '($600,000 − $180,000) ÷ $250,000', '1.68', 'Near-term liquidity excluding inventory'],
+              ['Debt-to-equity', '($80,000 + $50,000) ÷ $500,000', '0.26', 'Balance-sheet leverage'],
+              ['CFO-to-net-income', '$100,000 ÷ $100,000', '1.00', 'Cash conversion of reported earnings'],
+              ['Free cash flow', '$100,000 − $60,000', '$40,000', 'Cash after capital investment'],
+            ],
+          },
+          paragraphs: [
+            'Northstar appears profitable and cash-generative in this single period: gross margin is 40%, operating margin is 15%, operating cash flow equals net income, and free cash flow is positive. The balance sheet also shows $600,000 in current assets against $250,000 in current liabilities.',
+            'Those observations are not sufficient by themselves. A ratio becomes useful only when compared with prior periods and peer companies using consistent calculations and accounting policies.',
+          ],
+        },
+        {
+          heading: 'Compare Profitability, Liquidity, and Cash Generation',
+          content: 'Profitability, liquidity, and cash generation answer different questions.',
+          table: {
+            headers: ['Lens', 'Core question', 'Useful evidence', 'What can go wrong'],
+            rows: [
+              ['Profitability', 'Does the business earn more than it spends?', 'Revenue growth, margins, operating income, net income, ROE', 'One-off gains or aggressive estimates can inflate earnings'],
+              ['Liquidity', 'Can it meet short-term obligations?', 'Current ratio, quick ratio, receivables, inventory, debt maturities', 'Adequate assets may become illiquid or be difficult to collect'],
+              ['Cash generation', 'Does the company produce cash?', 'CFO, free cash flow, working-capital changes, capex', 'Collections or delayed payables can produce temporary cash benefits'],
+              ['Financial health', 'Can operating performance support obligations over time?', 'Trends in all three lenses, debt, covenants, and disclosures', 'A strong snapshot can hide declining trends or concentrated risks'],
+            ],
+          },
+        },
+        {
+          heading: 'Warning Signs Investors Should Investigate',
+          content: 'A warning sign is a prompt to investigate, not proof of fraud or poor investment quality.',
+          list: {
+            items: [
+              'Revenue growth is concentrated in discounts, acquisitions, or longer customer contracts rather than recurring organic demand.',
+              'Receivables or inventory grow faster than sales and may indicate slower collections or unsold goods.',
+              'Operating cash flow consistently trails net income, especially because customers are taking longer to pay.',
+              'Profit margins rise because the company defers investment in staff, research, maintenance, or assets.',
+              'Debt increases faster than operating cash flow or short-term maturities are concentrated in the near future.',
+              'Free cash flow is positive only after reducing necessary maintenance investment or delaying supplier payments.',
+              'Management adds frequent "adjusted" metrics, exclusions, or restatements that make reported performance difficult to reconcile.',
+              'Share count rises substantially, increasing dilution for existing owners.',
+              'The auditor, debt covenants, customer concentration, going-concern language, or legal disclosures contain material concerns.',
+            ],
+          },
+        },
+        {
+          heading: 'Common Accounting Limitations',
+          content: 'Financial statements are useful because they organize standardized information, but reported figures remain estimates and historical records.',
+          subsections: [
+            { heading: 'Estimates and judgments', content: 'Revenue recognition, useful asset lives, allowance for credit losses, inventory valuation, provisions, and impairment tests all involve judgment. Two companies with the same economics can report different numbers where policies differ.' },
+            { heading: 'Timing differences', content: 'An income statement follows an accounting period, a balance sheet is a date, and a cash flow statement follows a period. These different timing views can make it easy to misinterpret working capital or seasonal balances.' },
+            { heading: 'Historical cost and valuation', content: 'Property may be recorded at depreciated cost while market values change. Acquired intangibles and goodwill reflect allocation and judgment rather than a direct measure of current brand value.' },
+            { heading: 'Non-cash and exceptional items', content: 'Depreciation, amortization, stock compensation, impairments, restructuring charges, and discontinued operations affect reported figures differently. Read reconciliations and the notes before deciding whether an item is truly unusual.' },
+          ],
+          afterList: 'Different accounting standards, fiscal-year ends, currencies, and presentation choices can reduce comparability. Normalize the comparison carefully rather than assuming identical line items mean identical economics.',
+        },
+        {
+          heading: 'Where to Find Reliable Financial Statements',
+          content: 'For U.S.-listed companies, official filings are available in the SEC EDGAR database, including annual 10-K reports, quarterly 10-Q reports, and 8-K event filings. Company investor-relations pages also publish reports and presentations, but the regulatory filing is the more complete source for material disclosures.',
+          paragraphs: [
+            'Read the filing date, reporting period, and currency. Check whether figures are annual or quarterly, whether they are continuing operations or include discontinued operations, and whether prior periods were restated. IFRS and U.S. GAAP differ in presentation and sometimes measurement, so identify the standards used before making cross-border comparisons.',
+          ],
+        },
+        {
+          heading: 'Beginner\'s Checklist: What to Check Before Investing in a Company',
+          content: 'Use this checklist as a research sequence, not as a scoring system or recommendation.',
+          list: {
+            ordered: true,
+            items: [
+              'Is revenue growing consistently across several periods, and is growth organic or driven by price, acquisitions, or accounting changes?',
+              'Is the company profitable at operating and net-income levels, or does it depend on one-time gains?',
+              'Are gross, operating, and net margins improving or declining, and what explains the change?',
+              'Does operating cash flow support reported earnings, or are receivables and inventory consuming cash?',
+              'Is debt manageable relative to earnings and cash flow, and are maturities, interest rates, and covenants disclosed?',
+              'Can the company meet short-term obligations using current assets, collection cycles, and available liquidity?',
+              'Is free cash flow consistently positive after the capital spending needed to maintain and grow the business?',
+              'Are receivables or inventory changing unusually relative to revenue and prior periods?',
+              'How do growth, margins, leverage, and cash conversion compare with credible industry competitors?',
+              'Are significant risks disclosed in filings, management discussion, debt agreements, lawsuits, or accounting policy notes?',
+            ],
+          },
+          afterList: 'After completing the checklist, separate facts from assumptions. A strong financial record does not establish the stock is fairly valued, and weak trends do not automatically make every stock unsuitable. Valuation, risk tolerance, diversification, and time horizon remain separate investment decisions.',
+        },
+        {
+          heading: 'How StockVantex Fits Into the Research Process',
+          content: 'StockVantex can help organize the market-behavior side of stock research: the [technical analysis workspace](/markets/stock/technical), stock brief, and watchlist provide price, indicator, and research context. Those features do not replace reading company filings or the fundamentals discussed above.',
+          paragraphs: [
+            'A useful workflow is to read the financial statements first, compare them with peers and previous periods, then use market-based tools to understand how the stock is currently trading. The [stock research guide](/learn/how-to-research-a-stock-before-buying) shows how this evidence fits into a broader process.',
+          ],
+        },
+      ],
+      keyTakeaways: [
+        'The income statement explains profitability, the balance sheet shows financial position, and the cash flow statement explains cash movement.',
+        'Read all three statements together across multiple reporting periods and against comparable peers.',
+        'A fictional Northstar example shows that gross margin, net margin, liquidity, debt, and free cash flow can be calculated consistently.',
+        'Operating cash flow and free cash flow help test whether accounting profit is supported by cash.',
+        'Financial ratios are comparisons, not standalone buy or sell signals.',
+      ],
+      limitations: 'This article is for educational and informational purposes only. It does not provide investment advice or recommendations. Financial statements contain estimates and historical information, and they do not guarantee future performance. The Northstar Software example is fictional.',
+      faq: [
+        { question: 'What are the three main financial statements?', answer: 'The income statement shows revenue and profit over a period, the balance sheet shows assets, liabilities, and equity at a point in time, and the cash flow statement shows cash movement across operating, investing, and financing activities.' },
+        { question: 'How do I read an income statement as a beginner?', answer: 'Start with revenue and cost of goods sold, calculate gross profit and gross margin, then review operating income and net income. Examine the reasons for changes and compare several periods.' },
+        { question: 'How do I know whether a company is financially healthy?', answer: 'Use consistent evidence across profitability, liquidity, leverage, and cash generation. Compare several reporting periods and industry peers, and read the filing notes for debt maturities and significant risks.' },
+        { question: 'Which financial ratios matter most?', answer: 'Beginners should start with gross and net margins, operating margin, current or quick ratio, debt-to-equity, operating cash flow relative to net income, and free cash flow. The useful set depends on the industry.' },
+        { question: 'Can financial statements predict stock prices?', answer: 'No. They provide historical evidence about a business, but share prices reflect future expectations, valuation, market conditions, and uncertainty. Statements are one part of research, not a price prediction.' },
+      ],
+    },
+  },
   'technical-vs-fundamental-analysis': {
     slug: 'technical-vs-fundamental-analysis',
     title: 'Fundamental vs. Technical Analysis: Key Differences',
@@ -1103,6 +1359,7 @@ const articles: Record<string, LearnArticle> = {
       'what-is-technical-analysis',
       'how-to-research-a-stock-before-buying',
       'how-to-analyze-a-stock',
+      'how-to-read-a-financial-statement-beginner',
     ],
     toolLinks: [
       { href: '/markets/stock/technical', label: 'Open technical analysis for any stock' },
@@ -1136,6 +1393,7 @@ const articles: Record<string, LearnArticle> = {
           content: 'Fundamental analysis examines a business to form an estimate of its financial health and value. It can include revenue, margins, cash flow, debt, management, competitive position, industry conditions, and risks. An estimated intrinsic value is not a directly observable fact: it depends on judgments about future results and the assumptions used to value them.',
           paragraphs: [
             'For a U.S. public company, its annual Form 10-K brings together the business description, risk factors, management discussion, and audited financial statements. The SEC\'s [Investor.gov guide to reading a 10-K](https://www.investor.gov/introduction-investing/getting-started/researching-investments/how-read-10-k) explains where to find these disclosures. The [stock research guide](/learn/how-to-research-a-stock-before-buying) covers how those sources fit into a broader research process.',
+            'For a statement-by-statement walkthrough, see [How to Read Financial Statements: A Beginner\'s Guide](/learn/how-to-read-a-financial-statement-beginner).',
           ],
         },
         {
@@ -2606,6 +2864,7 @@ const articles: Record<string, LearnArticle> = {
       'technical-vs-fundamental-analysis',
       'how-to-check-stock-market-sentiment-free',
       'stock-watchlist-guide',
+      'how-to-read-a-financial-statement-beginner',
     ],
     relatedTools: [
       { href: '/markets/stock/watchlist', label: 'Watchlist' },
@@ -2649,6 +2908,7 @@ const articles: Record<string, LearnArticle> = {
           content: 'Once you understand the business, examine its financial condition.',
           paragraphs: [
             'Three financial statements are particularly important:',
+            'For a beginner-friendly explanation of the income statement, balance sheet, cash flow statement, and the ratios used to compare them, see [How to Read Financial Statements](/learn/how-to-read-a-financial-statement-beginner).',
             '**Income statement**',
             "The income statement shows a company's revenue, expenses, and profitability over a reporting period.",
             'Useful figures include:',

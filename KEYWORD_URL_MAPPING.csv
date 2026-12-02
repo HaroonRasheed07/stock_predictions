@@ -52,7 +52,11 @@ keyword,gsc_impressions_historical,intent,primary_target_url,supporting_urls,ove
 "what is a market index (spx ndx djia)",0,informational,CREATE (roadmap),/learn/sp-500-etf-explained-voo-spy-ivv,none,Create,Phase G,"Feeds ETF article cluster"
 "dividend yield explained",0,informational,CREATE (roadmap),/learn/how-to-research-a-stock-before-buying,none,Create,Phase G,
 "etf vs individual stock",0,investigational,CREATE (roadmap),/learn/sp-500-etf-explained-voo-spy-ivv,none,Create,Phase G,
-"how to read a financial statement (beginner)",0,informational,CREATE (roadmap),/learn/how-to-research-a-stock-before-buying,none,Create,Phase G,"Fundamental coverage balancing TA dominance — must stay accurate, no platform claims"
+"how to read a financial statement (beginner)",0 (unverified),informational,/learn/how-to-read-a-financial-statement-beginner,"/learn/how-to-research-a-stock-before-buying | /learn/technical-vs-fundamental-analysis",none,Create,Phase G,"Implemented beginner statement guide with fictional worked example, ratio calculations, SEC/IFRS references and reciprocal links"
+"how to read an income statement",0 (unverified),informational,/learn/how-to-read-a-financial-statement-beginner,/learn/how-to-research-a-stock-before-buying,none,Monitor,Phase G,"Secondary long-tail; primary article section answers intent"
+"how to read a balance sheet",0 (unverified),informational,/learn/how-to-read-a-financial-statement-beginner,/learn/how-to-research-a-stock-before-buying,none,Monitor,Phase G,"Secondary long-tail; primary article section answers intent"
+"how to interpret a cash flow statement",0 (unverified),informational,/learn/how-to-read-a-financial-statement-beginner,/learn/how-to-research-a-stock-before-buying,none,Monitor,Phase G,"Secondary long-tail; primary article section answers intent"
+"how to know if a company is financially healthy",0 (unverified),informational,/learn/how-to-read-a-financial-statement-beginner,/learn/how-to-research-a-stock-before-buying,none,Monitor,Phase G,"Question-based intent covered by ratios, warning signs and checklist"
 "market breadth indicators",0,informational,CREATE (roadmap),/learn/what-is-technical-analysis,none,Create,Phase G,
 "dollar cost averaging explained",0,informational,CREATE (roadmap),/learn/why-stock-forecasts-are-uncertain,none,Create,Phase G,
 "stock valuation methods overview",0,informational,CREATE (roadmap),/learn/technical-vs-fundamental-analysis,none,Create,Phase G,"Extends the top-performing comparison article"
