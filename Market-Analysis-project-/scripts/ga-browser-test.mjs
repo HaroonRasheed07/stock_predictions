@@ -170,7 +170,7 @@ try {
   ok('A. Pre-consent: zero page_view hits', counts.pageViews === 0, String(counts.pageViews));
 
   // B. Grant consent → exactly one initial page_view (gtag config).
-  ok('B. Consent notice visible (strict tier, local has no edge country)', await clickButton(page, 'Allow analytics'));
+  ok('B. Consent notice visible (strict tier, local has no edge country)', await clickButton(page, 'Accept all'));
   await waitFor(() => counts.pageViews >= 1, 20000);
   await sleep(2000);
   ok('B. Initial load fires exactly 1 page_view', counts.pageViews === 1, `got ${counts.pageViews}`);
@@ -214,7 +214,7 @@ try {
   await fresh.setRequestInterception(true);
   trackCounts(fresh, freshCounts);
   await fresh.goto(`${BASE}/`, { waitUntil: 'networkidle2', timeout: 60000 });
-  ok('F. Fresh visitor: declined keeps GA unloaded', await clickButton(fresh, 'Essential only'));
+  ok('F. Fresh visitor: declined keeps GA unloaded', await clickButton(fresh, 'Reject optional'));
   await sleep(2500);
   ok('F. Declined: no gtag.js, zero page_view hits', freshCounts.gtagScript === 0 && freshCounts.pageViews === 0, `script=${freshCounts.gtagScript} pv=${freshCounts.pageViews}`);
   const stored = await fresh.evaluate(() => window.localStorage.getItem('sv-analytics-consent'));

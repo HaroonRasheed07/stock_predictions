@@ -5,237 +5,421 @@ import { WebPageJsonLd } from '@/components/seo/StructuredData';
 
 export const metadata: Metadata = {
   title: { absolute: `Privacy Policy | ${SITE_NAME}` },
-  description: `How ${SITE_NAME} handles watchlist data, cookies, analytics, server logs, market data, and any information you share with us.`,
+  description: 'Learn how StockVantex collects, uses, protects and shares information, including cookies, analytics, financial research tools and advertising technologies.',
   alternates: { canonical: `${SITE_URL}/privacy` },
   openGraph: {
     images: ['/icon-512.png'],
     title: `Privacy Policy | ${SITE_NAME}`,
-    description: `How ${SITE_NAME} handles watchlist data, cookies, analytics, server logs, market data, and any information you share with us.`,
+    description: 'Learn how StockVantex collects, uses, protects and shares information, including cookies, analytics, financial research tools and advertising technologies.',
     url: `${SITE_URL}/privacy`,
     siteName: SITE_NAME,
     type: 'website',
   },
 };
 
+const sections = [
+  ['1', 'Introduction and scope', 'introduction'],
+  ['2', 'Information we collect', 'information'],
+  ['3', 'Information you voluntarily provide', 'voluntary'],
+  ['4', 'Automatically collected information', 'automatic'],
+  ['5', 'IP address, device data and location', 'ip-location'],
+  ['6', 'Cookies and local storage', 'cookies'],
+  ['7', 'Analytics and performance', 'analytics'],
+  ['8', 'Google Analytics', 'google-analytics'],
+  ['9', 'Advertising technologies', 'advertising'],
+  ['10', 'Consent and privacy choices', 'consent'],
+  ['11', 'Financial tools and AI processing', 'financial-ai'],
+  ['12', 'Market data and external providers', 'market-data'],
+  ['13', 'News and sentiment providers', 'news'],
+  ['14', 'Third-party links and sharing', 'third-party'],
+  ['15', 'Data retention and deletion', 'retention'],
+  ['16', 'Security', 'security'],
+  ['17', 'International transfers', 'transfers'],
+  ['18', 'Children’s privacy', 'children'],
+  ['19', 'GDPR, UK GDPR and European rights', 'gdpr'],
+  ['20', 'California privacy rights', 'ccpa'],
+  ['21', 'Other privacy rights', 'other-rights'],
+  ['22', 'Changes to this policy', 'changes'],
+  ['23', 'Contact', 'contact'],
+] as const;
+
 export default function PrivacyPage() {
   return (
     <>
-      <WebPageJsonLd name="Privacy Policy" url={`${SITE_URL}/privacy`} description="How StockVantex handles data, cookies, analytics, AdSense verification, server logs, market data, and information you share with us." />
+      <WebPageJsonLd
+        name="Privacy Policy"
+        url={`${SITE_URL}/privacy`}
+        description="How StockVantex collects, uses, protects and shares information."
+      />
       <div className="min-h-screen">
-        <div className="container mx-auto px-4 py-8 md:py-12 max-w-3xl">
-          <h1 className="text-3xl md:text-4xl font-bold mb-2">Privacy Policy</h1>
-          <p className="text-sm text-muted-foreground mb-8">Effective date: October 8, 2026</p>
+        <div className="container mx-auto px-4 py-8 md:py-12 max-w-4xl">
+          <header className="mb-8 border-b border-border/60 pb-6">
+            <p className="mb-2 text-sm font-medium text-primary">Legal information</p>
+            <h1 className="text-3xl md:text-4xl font-bold tracking-tight">Privacy Policy</h1>
+            <p className="mt-3 text-sm text-muted-foreground">
+              Last updated: December 8, 2026
+            </p>
+          </header>
 
-          <div className="space-y-6 text-sm text-muted-foreground leading-relaxed">
-            <section>
-              <h2 className="text-lg font-semibold text-foreground mb-2">1. Who we are</h2>
-              <p>
-                {SITE_NAME} ({SITE_URL}) is a stock research and education platform created and developed by
-                Haroon Rasheed. It provides market overviews, watchlists, technical analysis, news sentiment,
-                risk analysis, opportunity discovery, forecasts, and educational articles. This policy explains
-                what the platform stores, what it does not store, and what third parties process when you use
-                the site.
-              </p>
-            </section>
+          <nav aria-label="Table of contents" className="mb-10 rounded-xl border border-border/60 bg-card/40 p-5">
+            <h2 className="mb-3 text-base font-semibold">On this page</h2>
+            <ol className="grid gap-2 sm:grid-cols-2">
+              {sections.map(([number, title, id]) => (
+                <li key={id}>
+                  <a href={`#${id}`} className="text-sm text-muted-foreground hover:text-primary hover:underline">
+                    {number}. {title}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
 
-            <section>
-              <h2 className="text-lg font-semibold text-foreground mb-2">2. Information you choose to provide</h2>
+          <div className="space-y-10 text-sm text-muted-foreground leading-7">
+            <section id="introduction" className="scroll-mt-24">
+              <h2 className="mb-3 text-xl font-semibold text-foreground">1. Introduction and scope</h2>
               <p>
-                The platform has no accounts, no registration, and no contact form. If you want to reach us, you
-                can email us at{' '}
-                <a href="mailto:haroon@stockvantex.com" className="text-primary hover:underline">haroon@stockvantex.com</a>{' '}
-                using your own email program. We then receive only what you choose to send: your email address and
-                the contents of your message. We use that information to respond to you and nothing else. We do not
-                add you to any mailing list, because the platform has no mailing list.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="text-lg font-semibold text-foreground mb-2">3. What we do not collect</h2>
-              <p>
-                You do not need to give us your name, phone number, payment details, or any other personal
-                information to browse the platform.                 We do not operate user databases or profiles, we do not run
-                accounts or logins, and we do not sell, rent, or share personal information with advertisers. We
-                do not display advertising units; a Google AdSense verification script may load after you allow
-                non-essential measurement, as described below.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="text-lg font-semibold text-foreground mb-2">4. Watchlist and preferences stored on your device</h2>
-              <p>
-                Features that remember your choices — your watchlist, the stock you last viewed, your theme
-                preference, and your crypto view preference — are saved in your browser&apos;s local storage on
-                your own device. This data is never transmitted to us; there is no server-side copy of your
-                watchlist. It is device-specific, so it does not follow you to other browsers or computers.
-                You can remove it at any time by clearing your browser&apos;s site data for {SITE_NAME}.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="text-lg font-semibold text-foreground mb-2">5. Cookies</h2>
-              <p>
-                The platform sets one functional cookie: <code className="text-foreground">sidebar:state</code>,
-                which remembers whether the navigation sidebar is open and expires after seven days. Your
-                analytics choice is stored in this browser&apos;s local storage under{' '}
-                <code className="text-foreground">sv-analytics-consent</code>, and a short-lived record of the
-                consent tier derived from your connection&apos;s country is stored under{' '}
-                <code className="text-foreground">sv-analytics-region</code> (refreshed at most every 30 days).
-                Non-essential measurement cookies are set only by Google Analytics when analytics is active
-                 for your visit — after you allow it in regions that require prior consent, or by default in
-                 regions where it may run until you opt out. Google AdSense may request or set
-                 advertising-related identifiers only after you allow non-essential measurement; no ad units
-                 are displayed. Hosting, analytics, and advertising-verification providers may use strictly
-                 necessary, performance, or consent-related cookies to deliver their services; those uses are
-                 governed by the providers&apos; own policies.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="text-lg font-semibold text-foreground mb-2">6. Analytics and performance</h2>
-              <p>
-                The site uses Vercel Analytics and Vercel Speed Insights to understand aggregate traffic and page
-                performance (for example, which pages are slow). These tools collect anonymous, aggregated usage
-                statistics and do not build advertising profiles.
+                {SITE_NAME} is a stock research platform operated by individual developer and operator Haroon Rasheed
+                at <a className="text-primary hover:underline" href={SITE_URL}>{SITE_URL}</a>. The platform combines
+                market data, technical indicators, news sentiment, automated forecasts and risk analysis for financial
+                education and research.
               </p>
               <p className="mt-3">
-                A Google AdSense publisher verification script may load only after you allow non-essential
-                measurement. It is used to verify the publisher account; StockVantex does not place ad units or
-                sell personal information. Google may process technical data and cookies under its own policies.
-                Declining analytics keeps this script unloaded, and a Global Privacy Control signal has the same
-                effect.
+                This policy describes what information may be processed when you visit or use StockVantex, how it is
+                used, and the choices available to you. It applies to the StockVantex website and the browser
+                experiences described here. It does not replace the privacy policies of third-party providers or
+                publishers linked from the site.
+              </p>
+            </section>
+
+            <section id="information" className="scroll-mt-24">
+              <h2 className="mb-3 text-xl font-semibold text-foreground">2. Information we collect</h2>
+              <p>
+                StockVantex does not require an account to browse or use its research tools. We do not maintain a
+                customer account database, profile database or login system, and we do not knowingly collect payment
+                details or portfolio transactions.
               </p>
               <p className="mt-3">
-                We also use Google Analytics 4 to count aggregate page views (measurement ID{' '}
-                <code className="text-foreground">G-87F1WZ9KPF</code>). It receives no personal information,
-                portfolio holdings, or financial data, and no advertising features are enabled. Whether and
-                when it loads depends on where you are:
+                Information processed by or for StockVantex may include: email correspondence you choose to send;
+                technical request details recorded by hosting infrastructure; aggregated analytics information;
+                browser preference and watchlist values stored on your device; and consent choices stored on your
+                device.
               </p>
-              <ul className="list-disc pl-6 mt-2 space-y-1.5 text-sm text-muted-foreground">
-                <li>
-                  <span className="text-foreground">Regions that require prior consent</span> (including the
-                  EU/EEA, the UK, Switzerland, Canada, and several other jurisdictions — the full list is in{' '}
-                  <code className="text-foreground">src/lib/consent-region.ts</code>): a minimal one-time
-                  notice appears, and Google Analytics is not requested at all — no script, no cookie — until
-                  you click &quot;Allow analytics&quot;. Declining keeps it unloaded.
-                </li>
-                <li>
-                  <span className="text-foreground">All other regions</span>: analytics may be enabled by
-                  default where applicable law permits it, and you can turn it off at any time with the
-                  footer&apos;s <span className="text-foreground">Privacy Settings</span>. Disabling takes effect
-                  immediately (the tag is stopped, its cookies are removed, and it stays off on future visits).
-                </li>
-                <li>
-                  If your browser sends a Global Privacy Control signal, analytics stays off by default
-                  everywhere; you can still enable it yourself in Privacy Settings.
-                </li>
+            </section>
+
+            <section id="voluntary" className="scroll-mt-24">
+              <h2 className="mb-3 text-xl font-semibold text-foreground">3. Information you voluntarily provide</h2>
+              <p>
+                There is no contact form or in-site registration form. If you email{' '}
+                <a className="text-primary hover:underline" href="mailto:haroon@stockvantex.com">haroon@stockvantex.com</a>,
+                we receive the email address and content you choose to send, such as your message, attachments and
+                metadata from the email service. We use correspondence to respond, address a reported issue or
+                maintain ordinary support records. We do not add you to a mailing list because no mailing list is
+                operated.
+              </p>
+            </section>
+
+            <section id="automatic" className="scroll-mt-24">
+              <h2 className="mb-3 text-xl font-semibold text-foreground">4. Automatically collected information</h2>
+              <p>
+                Hosting and network providers generally receive technical information sent with an HTTP request,
+                including an IP address, timestamp, requested route, browser and device information, referrer
+                information, and other request or diagnostic details. The backend also maintains operational logs
+                for API requests and may generate server-side diagnostic records.
+              </p>
+              <p className="mt-3">
+                If analytics consent is effective, Google Analytics and Vercel Analytics may process usage events,
+                page paths, approximate connection information, device or browser characteristics and performance
+                measurements. Google Analytics is configured to avoid sending named financial holdings or portfolio
+                contents from the application&apos;s code.
+              </p>
+            </section>
+
+            <section id="ip-location" className="scroll-mt-24">
+              <h2 className="mb-3 text-xl font-semibold text-foreground">5. IP address, device data and location</h2>
+              <p>
+                IP addresses and associated technical data may be visible to Vercel for the frontend and Render for
+                the backend, and to relevant data providers in the course of serving requests. These providers use
+                such information for delivery, security, troubleshooting and abuse prevention under their own
+                policies.
+              </p>
+              <p className="mt-3">
+                StockVantex reads Vercel&apos;s <code className="text-foreground">x-vercel-ip-country</code> header
+                only to select an analytics consent tier. It is processed by StockVantex infrastructure, is cached
+                in the browser for up to 30 days, and is not sent to a separate third-party geolocation service.
+                If the country is unavailable, the app fails closed and requires a prior choice before optional
+                analytics load.
+              </p>
+            </section>
+
+            <section id="cookies" className="scroll-mt-24">
+              <h2 className="mb-3 text-xl font-semibold text-foreground">6. Cookies and local storage</h2>
+              <p>
+                A necessary cookie named <code className="text-foreground">sidebar:state</code> records whether the
+                navigation sidebar is open and expires after seven days. Its purpose is interface usability.
+              </p>
+              <p className="mt-3">
+                Local storage is used for:
+              </p>
+              <ul className="mt-2 list-disc space-y-1.5 pl-6">
+                <li><code className="text-foreground">market-watchlist-storage</code>: the watchlist; device-only.</li>
+                <li><code className="text-foreground">stock-store</code>: the last selected stock; device-only.</li>
+                <li><code className="text-foreground">crypto-store</code>: the selected crypto view; device-only.</li>
+                <li><code className="text-foreground">insightforge-theme</code>: light or dark theme; device-only.</li>
+                <li><code className="text-foreground">sv-analytics-consent</code>: analytics consent choice; device-only.</li>
+                <li><code className="text-foreground">sv-analytics-region</code>: coarse consent tier and cache timestamp; device-only.</li>
               </ul>
               <p className="mt-3">
-                The country used for this decision comes from the hosting edge (Vercel&apos;s own request
-                header) and never leaves our platform — no third-party geolocation service is queried. If the
-                country cannot be determined, we fail closed and treat the visit as requiring prior consent.
+                When optional analytics is enabled, Google Analytics may set _ga and _ga_* cookies according to the
+                visitor&apos;s browser and Google&apos;s configuration. Vercel may use its own delivery or performance
+                identifiers. Specific third-party cookies may change when providers update their services.
               </p>
             </section>
 
-            <section>
-              <h2 className="text-lg font-semibold text-foreground mb-2">7. Server logs</h2>
+            <section id="analytics" className="scroll-mt-24">
+              <h2 className="mb-3 text-xl font-semibold text-foreground">7. Analytics and performance</h2>
               <p>
-                Like most websites, the platform is delivered through hosting providers (Vercel for the frontend,
-                Render for the backend service). When a request reaches them, their systems automatically record
-                technical details such as your IP address, the page requested, the time, and your browser&apos;s
-                user agent. Our backend service also keeps ordinary operational logs of API requests. These logs
-                are used to deliver the service, diagnose errors, and protect against abuse — not to build
-                profiles of visitors.
+                Vercel Analytics and Vercel Speed Insights measure aggregate traffic and page performance, such as
+                page views and slow resource experiences. They are loaded only when the app&apos;s analytics
+                preference is effective. In regions requiring prior consent, this remains unloaded until consent is
+                granted. Elsewhere, the app permits analytics by default under the current implementation, with an
+                accessible opt-out. A Global Privacy Control signal sets analytics off.
+              </p>
+              <p className="mt-3">
+                Vercel and Google process data under their own terms and privacy policies. StockVantex does not use
+                analytics to determine investment recommendations or create user advertising profiles.
               </p>
             </section>
 
-            <section>
-              <h2 className="text-lg font-semibold text-foreground mb-2">8. Market and news data</h2>
+            <section id="google-analytics" className="scroll-mt-24">
+              <h2 className="mb-3 text-xl font-semibold text-foreground">8. Google Analytics</h2>
               <p>
-                Price, technical, and risk data come from public market data sources retrieved through our backend
-                service. News sentiment is computed from articles provided by third-party news data providers.
-                Those providers process article content under their own privacy policies. Article headlines shown
-                on the site link to the original publisher.
+                Google Analytics 4 uses measurement ID <code className="text-foreground">G-87F1WZ9KPF</code>, unless
+                deployment configuration supplies another public measurement ID. It measures aggregate page views
+                and standard interaction data. Google&apos;s advertising features are not enabled in StockVantex
+                configuration for this integration.
+              </p>
+              <p className="mt-3">
+                In strict consent regions, GA4 is not requested until you choose <strong>Accept all</strong> or
+                <strong> Enable analytics</strong>. Rejecting, disabling or using GPC disables the tag and attempts
+                to remove existing GA cookies. On re-enabling, the page reloads so the tag starts once with a clean
+                configuration.
               </p>
             </section>
 
-            <section>
-              <h2 className="text-lg font-semibold text-foreground mb-2">9. Third-party links</h2>
+            <section id="advertising" className="scroll-mt-24">
+              <h2 className="mb-3 text-xl font-semibold text-foreground">9. Advertising technologies</h2>
               <p>
-                News headlines, learn-article references, and social links point to external websites. We are not
-                responsible for the content or privacy practices of those sites.
+                StockVantex currently does not display Google AdSense ad units. A Google AdSense publisher
+                verification script may load only when optional analytics/advertising verification is enabled. This
+                script is not a display-ad placement and does not enable ad units on the site.
+              </p>
+              <p className="mt-3">
+                Google and, when Google advertising is added or activated, third-party vendors may use cookies or
+                other identifiers to serve and measure ads. Personalized advertising depends on eligibility and
+                consent. Non-personalized advertising may still involve cookies or other data processing, depending
+                on the Google and CMP configuration.
+              </p>
+              <p className="mt-3">
+                If ad serving is activated in the future, advertising preferences, partner disclosures and
+                Google-certified consent requirements for the EEA, UK and Switzerland will be implemented and this
+                policy will be updated before those technologies load. No banner or local-only custom choice should
+                be treated as evidence that a certified CMP requirement has been satisfied.
+              </p>
+              <p className="mt-3">
+                Google&apos;s advertising technologies and controls are described at{' '}
+                <a className="text-primary hover:underline" href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">
+                  policies.google.com/technologies/ads
+                </a>,{' '}
+                <a className="text-primary hover:underline" href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">
+                  policies.google.com/privacy
+                </a>, and{' '}
+                <a className="text-primary hover:underline" href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">
+                  Google Ads Settings
+                </a>. AdSense publishers are also governed by{' '}
+                <a className="text-primary hover:underline" href="https://support.google.com/adsense/" target="_blank" rel="noopener noreferrer">
+                  Google AdSense Help
+                </a>.
               </p>
             </section>
 
-            <section>
-              <h2 className="text-lg font-semibold text-foreground mb-2">10. Data retention</h2>
+            <section id="consent" className="scroll-mt-24">
+              <h2 className="mb-3 text-xl font-semibold text-foreground">10. Consent and privacy choices</h2>
               <p>
-                Because there are no accounts, we hold almost nothing about you. Email correspondence you send us
-                is kept only as long as needed to handle your request and maintain ordinary records. Server logs
-                are retained for operational periods set by our hosting providers&apos; configurations. If you want
-                correspondence you sent us deleted, ask us using the contact details below and we will remove it.
+                The footer&apos;s <strong>Privacy Settings</strong> control lets you enable or disable optional
+                analytics and publisher verification at any time. The choice is stored in local storage on this
+                browser and may be withdrawn or changed without preventing access to stock research tools.
+              </p>
+              <p className="mt-3">
+                In strict consent regions, the first banner provides <strong>Reject optional</strong>,{' '}
+                <strong>Manage preferences</strong>, and <strong>Accept all</strong>. Merely visiting or
+                continuing to browse does not grant consent. In regions where the current legal tier permits
+                default analytics, a banner is not shown until a choice is needed and users can opt out through
+                Privacy Settings.
+              </p>
+              <p className="mt-3">
+                You may also clear the stored site data in your browser. Clearing consent data causes the choice
+                to be requested again where consent is required.
               </p>
             </section>
 
-            <section>
-              <h2 className="text-lg font-semibold text-foreground mb-2">11. Security</h2>
+            <section id="financial-ai" className="scroll-mt-24">
+              <h2 className="mb-3 text-xl font-semibold text-foreground">11. Financial tools and AI processing</h2>
               <p>
-                The platform is served over HTTPS, so data in transit between your browser and the site is
-                encrypted in transit. No method of transmitting or storing information over the Internet is
-                completely secure, and we cannot guarantee absolute security.
+                StockVantex provides technical indicators, sentiment analysis, risk measures and automated
+                forecasts. Watchlist symbols and selected stocks are processed as research requests. They are not
+                linked to a named account because StockVantex has no account system.
+              </p>
+              <p className="mt-3">
+                Forecasts and sentiment outputs are generated by the backend&apos;s models and market-data logic.
+                Outputs are computational estimates, not personalized investment recommendations. You can use or
+                decline optional analytics independently of these tools.
               </p>
             </section>
 
-            <section>
-              <h2 className="text-lg font-semibold text-foreground mb-2">12. Your choices and rights</h2>
+            <section id="market-data" className="scroll-mt-24">
+              <h2 className="mb-3 text-xl font-semibold text-foreground">12. Market data and external providers</h2>
               <p>
-                You can browse the platform without providing any personal information. You can clear the watchlist
-                and preference data and the functional cookie at any time through your browser&apos;s settings.
-                Analytics can be turned on or off at any time from{' '}
-                <span className="text-foreground">Privacy Settings</span> in the footer — disabling stops Google
-                Analytics immediately, removes its cookies, and is remembered on this device. If
-                you have emailed us, you may ask what information we hold about you, request correction or
-                deletion, or ask questions about this policy by contacting us below, and we will respond to your
-                request.
+                Market price, OHLCV history and quote data may be obtained through the StockVantex backend using
+                Yahoo Query/yahooquery, a yfinance fallback path, and public or configured market-data providers
+                such as Finnhub. Yahoo is used directly for some homepage index data. Provider availability can
+                vary.
+              </p>
+              <p className="mt-3">
+                Requests typically contain a market symbol and technical query parameters. The backend may cache
+                market responses to improve reliability and limit provider calls. It does not submit your
+                watchlist or account identity to a market provider as personal profile data.
               </p>
             </section>
 
-            <section>
-              <h2 className="text-lg font-semibold text-foreground mb-2">13. International visitors</h2>
+            <section id="news" className="scroll-mt-24">
+              <h2 className="mb-3 text-xl font-semibold text-foreground">13. News and sentiment providers</h2>
               <p>
-                The platform is accessible worldwide. To decide whether prior consent is needed before analytics
-                loads, we read your connection&apos;s coarse country from the hosting edge (Vercel&apos;s request
-                header) on our own infrastructure; the result is cached in your browser&apos;s local storage and
-                no third-party geolocation service is used. Hosting and analytics providers may process technical
-                information in countries other than your own, under their own terms and privacy policies.
+                News and article sentiment may come from Google News, Yahoo Finance, GDELT, Marketaux, NewsData.io,
+                Currents, Alpha Vantage, RSS feeds and SEC EDGAR, depending on provider availability and backend
+                configuration. Provider requests can include a company name or ticker. Article headlines and
+                summaries are presented with links to original publishers.
+              </p>
+              <p className="mt-3">
+                These services process requests under their own privacy policies and terms. StockVantex does not
+                control third-party collection, retention or use of provider-side request data.
               </p>
             </section>
 
-            <section>
-              <h2 className="text-lg font-semibold text-foreground mb-2">14. Children&apos;s privacy</h2>
+            <section id="third-party" className="scroll-mt-24">
+              <h2 className="mb-3 text-xl font-semibold text-foreground">14. Third-party links and sharing</h2>
               <p>
-                The platform is intended for a general audience interested in financial education. We do not
-                knowingly collect information from children.
+                We share only the information described in this policy or necessary to operate the service. This
+                includes limited disclosure to hosting and infrastructure providers, analytics providers with
+                effective consent, market and news providers, and email/social services you choose to contact.
+                StockVantex does not sell personal information or rent it to advertisers.
+              </p>
+              <p className="mt-3">
+                News headlines, learn references and social links open or lead to external websites. Their privacy
+                practices are governed by those websites, not this policy.
               </p>
             </section>
 
-            <section>
-              <h2 className="text-lg font-semibold text-foreground mb-2">15. Changes to this policy</h2>
+            <section id="retention" className="scroll-mt-24">
+              <h2 className="mb-3 text-xl font-semibold text-foreground">15. Data retention and deletion</h2>
               <p>
-                If the platform&apos;s data practices change, this page will be updated with a revised effective
-                date. Continued use of the platform after changes means you accept the updated policy.
+                Local watchlists and preferences remain in browser storage until you remove them or clear site data.
+                Consent and region cache entries remain until changed, cleared or expired as described above.
+              </p>
+              <p className="mt-3">
+                Email correspondence is retained only for as long as reasonably necessary to respond and maintain
+                ordinary records. Server, provider and cache retention periods are governed by each service&apos;s
+                configuration and terms. Deletion requests should identify the relevant email or technical detail
+                so we can locate and act on the data.
               </p>
             </section>
 
-            <section>
-              <h2 className="text-lg font-semibold text-foreground mb-2">16. Contact</h2>
+            <section id="security" className="scroll-mt-24">
+              <h2 className="mb-3 text-xl font-semibold text-foreground">16. Security</h2>
               <p>
-                Questions about this policy can be emailed to{' '}
-                <a href="mailto:haroon@stockvantex.com" className="text-primary hover:underline">haroon@stockvantex.com</a>,
-                sent through the <Link href="/contact" className="text-primary hover:underline">contact page</Link>,
-                or raised via our social links on that page. See also our{' '}
-                <Link href="/terms" className="text-primary hover:underline">Terms and Conditions</Link> and{' '}
-                <Link href="/disclaimer" className="text-primary hover:underline">Financial Disclaimer</Link>.
+                StockVantex uses HTTPS for browser connections and relies on hosting-provider controls for deployed
+                services. No internet transmission or storage system is completely secure, and we cannot guarantee
+                absolute security. Users should avoid sending sensitive information through email or through
+                watchlist symbols and public research fields.
+              </p>
+            </section>
+
+            <section id="transfers" className="scroll-mt-24">
+              <h2 className="mb-3 text-xl font-semibold text-foreground">17. International transfers</h2>
+              <p>
+                Hosting and provider infrastructure may process data outside the country from which you access the
+                site. Applicable transfer protections, contractual terms and provider policies are determined by
+                the provider and the destination jurisdiction.
+              </p>
+            </section>
+
+            <section id="children" className="scroll-mt-24">
+              <h2 className="mb-3 text-xl font-semibold text-foreground">18. Children’s privacy</h2>
+              <p>
+                StockVantex is a general-audience financial research and education website, not a service directed
+                to children. We do not knowingly collect personal information from children. If you believe a child
+                provided personal information directly to us, contact us so we can review and, where appropriate,
+                remove it.
+              </p>
+            </section>
+
+            <section id="gdpr" className="scroll-mt-24">
+              <h2 className="mb-3 text-xl font-semibold text-foreground">19. GDPR, UK GDPR and European rights</h2>
+              <p>
+                Where applicable law gives you rights, you may request access, correction or deletion of personal
+                data; restriction or objection to processing; and data portability. You may also withdraw consent
+                for optional analytics at any time using Privacy Settings. Withdrawal applies prospectively and
+                does not affect earlier lawful processing.
+              </p>
+              <p className="mt-3">
+                Processing purposes include serving the website and backend, security and troubleshooting,
+                analytics with effective consent or other applicable legal permission, and responding to requests.
+                If you are in the EEA or UK, you may have the right to lodge a complaint with your national or
+                regional supervisory authority.
+              </p>
+            </section>
+
+            <section id="ccpa" className="scroll-mt-24">
+              <h2 className="mb-3 text-xl font-semibold text-foreground">20. California privacy rights</h2>
+              <p>
+                California residents may have rights to know, delete or correct certain personal information and to
+                receive information about disclosures, where applicable. StockVantex does not use a customer account
+                database and has not knowingly sold or shared personal information for cross-context behavioral
+                advertising. Analytics and advertising behavior could change before activation or provider
+                configuration changes, at which point this section and the advertising disclosures will be updated.
+              </p>
+            </section>
+
+            <section id="other-rights" className="scroll-mt-24">
+              <h2 className="mb-3 text-xl font-semibold text-foreground">21. Other privacy rights</h2>
+              <p>
+                Depending on your jurisdiction, you may have similar rights to access, correct, delete or restrict
+                data, object to processing, withdraw consent or complain to a regulator. To exercise an applicable
+                right, contact us with sufficient detail to identify the request and verify the relevant information.
+                We may need to reject or limit a request where law permits, such as for requests unrelated to
+                personal data we hold or where identity verification is required.
+              </p>
+            </section>
+
+            <section id="changes" className="scroll-mt-24">
+              <h2 className="mb-3 text-xl font-semibold text-foreground">22. Changes to this policy</h2>
+              <p>
+                We may update this policy when the site&apos;s practices or applicable requirements change. The
+                revised date will appear at the top of this page. Material changes should be evaluated here before
+                you continue relying on the prior description. No update will add a data practice retroactively
+                unless required or permitted by law.
+              </p>
+            </section>
+
+            <section id="contact" className="scroll-mt-24">
+              <h2 className="mb-3 text-xl font-semibold text-foreground">23. Contact</h2>
+              <p>
+                Privacy questions, deletion requests or correction requests can be sent to{' '}
+                <a className="text-primary hover:underline" href="mailto:haroon@stockvantex.com">haroon@stockvantex.com</a>{' '}
+                or submitted through the <Link className="text-primary hover:underline" href="/contact">contact page</Link>.
+              </p>
+              <p className="mt-3">
+                Related documents: <Link className="text-primary hover:underline" href="/terms">Terms and Conditions</Link>{' '}
+                and <Link className="text-primary hover:underline" href="/disclaimer">Financial Disclaimer</Link>.
               </p>
             </section>
           </div>

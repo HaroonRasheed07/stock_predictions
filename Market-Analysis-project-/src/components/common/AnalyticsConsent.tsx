@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { GoogleAnalytics } from '@next/third-parties/google';
 import Script from 'next/script';
+import { Analytics } from '@vercel/analytics/next';
+import { SpeedInsights } from '@vercel/speed-insights/next';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { ADSENSE_SCRIPT_SRC } from '@/lib/adsense';
 import { toast } from 'sonner';
@@ -115,6 +117,8 @@ export function AnalyticsConsent() {
 
   return (
     <>
+      {gaActive && <Analytics />}
+      {gaActive && <SpeedInsights />}
       {gaActive && <GoogleAnalytics gaId={GA_MEASUREMENT_ID} />}
       {gaActive && (
         <Script
@@ -133,29 +137,36 @@ export function AnalyticsConsent() {
           className="fixed bottom-4 left-4 right-4 sm:left-auto sm:w-[24rem] z-[60] rounded-lg border border-border/60 bg-card p-3 shadow-lg"
         >
           <p className="text-xs leading-relaxed text-muted-foreground mb-2.5">
-            We&apos;d like to use Google Analytics and a Google AdSense verification script to
-            count anonymous page views and verify the publisher account. Nothing loads unless you
-            allow it — no ad units are displayed, and no personal or financial data is sent. Details
+            We&apos;d like to use analytics and a Google AdSense publisher-verification script to
+            understand traffic and verify the publisher account. Optional scripts do not load unless you
+            allow them — no ad units are displayed, and no personal or financial data is sent. Details
             in our{' '}
             <Link href="/privacy" className="underline text-foreground hover:text-primary">
               Privacy Policy
             </Link>
             .
           </p>
-          <div className="flex justify-end gap-2">
+          <div className="flex flex-wrap justify-end gap-2">
             <button
               type="button"
               onClick={() => decide('denied')}
               className="rounded-md border border-border/60 px-2.5 py-1 text-xs text-muted-foreground hover:bg-muted/50 transition-colors"
             >
-              Essential only
+              Reject optional
+            </button>
+            <button
+              type="button"
+              onClick={() => setSettingsOpen(true)}
+              className="rounded-md border border-border/60 px-2.5 py-1 text-xs text-muted-foreground hover:bg-muted/50 transition-colors"
+            >
+              Manage preferences
             </button>
             <button
               type="button"
               onClick={() => decide('granted')}
               className="rounded-md bg-primary px-2.5 py-1 text-xs font-medium text-primary-foreground hover:bg-primary/90 transition-colors"
             >
-              Allow analytics
+              Accept all
             </button>
           </div>
         </div>
@@ -173,7 +184,11 @@ export function AnalyticsConsent() {
           </DialogHeader>
           <div className="space-y-3">
             <div className="flex items-center justify-between rounded-lg border border-border/60 px-3 py-2.5">
-              <span className="text-sm text-muted-foreground">Google Analytics</span>
+              <span className="text-sm text-muted-foreground">Necessary technologies</span>
+              <span className="text-sm font-medium text-foreground">Always active</span>
+            </div>
+            <div className="flex items-center justify-between rounded-lg border border-border/60 px-3 py-2.5">
+              <span className="text-sm text-muted-foreground">Analytics and publisher verification</span>
               <span
                 className={`text-sm font-medium ${
                   effective === 'on'
@@ -185,6 +200,10 @@ export function AnalyticsConsent() {
               >
                 {effective === 'on' ? 'Enabled' : effective === 'ask' ? 'Awaiting your choice' : 'Disabled'}
               </span>
+            </div>
+            <div className="flex items-center justify-between rounded-lg border border-border/60 px-3 py-2.5">
+              <span className="text-sm text-muted-foreground">Advertising preferences</span>
+              <span className="text-sm font-medium text-muted-foreground">No ad units currently active</span>
             </div>
             <p className="text-xs text-muted-foreground">
               Depending on your location, analytics may require your consent before it loads,

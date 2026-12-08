@@ -43,11 +43,21 @@
 import { NextResponse } from "next/server";
 
 // Load API key from environment variable for security
-const FINNHUB_API_KEY = process.env.FINNHUB_API_KEY || "d5blpr9r01qnaiduedhgd5blpr9r01qnaiduedi0";
+const FINNHUB_API_KEY = process.env.FINNHUB_API_KEY;
 
 const symbols = ["AAPL", "GOOG", "AMZN", "TSLA", "NVDA"]; // Add more symbols if needed
 
 export async function GET() {
+  if (!FINNHUB_API_KEY) {
+    return NextResponse.json([
+      { symbol: "AAPL", price: 0, change: 0 },
+      { symbol: "GOOG", price: 0, change: 0 },
+      { symbol: "AMZN", price: 0, change: 0 },
+      { symbol: "TSLA", price: 0, change: 0 },
+      { symbol: "NVDA", price: 0, change: 0 },
+    ]);
+  }
+
   try {
     const results: any[] = [];
 
