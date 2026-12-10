@@ -1,5 +1,5 @@
 type AtrLearningVisualProps = {
-  kind: 'volatility' | 'stop-loss';
+  kind: 'volatility' | 'stop-loss' | 'rvol';
 };
 
 const candles = [
@@ -142,6 +142,62 @@ function StopLossFigure() {
   );
 }
 
+function RvolFigure() {
+  const bars = [
+    { x: 82, height: 82, label: 'Normal' },
+    { x: 190, height: 74, label: 'Normal' },
+    { x: 298, height: 88, label: 'Normal' },
+    { x: 406, height: 164, label: 'High RVOL' },
+    { x: 514, height: 116, label: 'Above avg.' },
+  ];
+
+  return (
+    <figure className="not-prose my-6 rounded-xl border border-border/60 bg-card p-3 sm:p-5">
+      <svg
+        viewBox="0 0 620 330"
+        className="h-auto w-full"
+        role="img"
+        aria-labelledby="rvol-title rvol-description"
+      >
+        <title id="rvol-title">Relative volume and price direction are separate</title>
+        <desc id="rvol-description">
+          Five illustrative trading-volume bars compare normal and unusually high activity. A separate
+          upward price line and downward price line show that high volume can accompany either direction.
+        </desc>
+        <text x="24" y="30" className="fill-foreground text-[13px] font-semibold">Trading volume</text>
+        <line x1="62" x2="582" y1="238" y2="238" stroke="hsl(var(--border))" />
+        {[1, 2, 3].map((value) => (
+          <g key={value}>
+            <line x1="62" x2="582" y1={238 - value * 62} y2={238 - value * 62} stroke="hsl(var(--border))" strokeDasharray="3 5" />
+            <text x="54" y={242 - value * 62} textAnchor="end" className="fill-muted-foreground text-[11px]">{value}x</text>
+          </g>
+        ))}
+        {bars.map((bar) => {
+          const high = bar.label === 'High RVOL';
+          return (
+            <g key={bar.x}>
+              <rect x={bar.x} y={238 - bar.height} width="62" height={bar.height} rx="5" fill={high ? '#2563eb' : 'hsl(var(--muted-foreground) / 0.55)' } />
+              <text x={bar.x + 31} y="258" textAnchor="middle" className="fill-muted-foreground text-[10px]">{bar.label}</text>
+            </g>
+          );
+        })}
+        <line x1="62" x2="582" y1="285" y2="285" stroke="hsl(var(--border))" />
+        <text x="24" y="310" className="fill-foreground text-[13px] font-semibold">Price direction</text>
+        <path d="M 88 310 L 120 303 L 152 306 L 184 294 L 216 298 L 248 286 L 280 289 L 312 278 L 344 281 L 376 267 L 408 271 L 440 254 L 472 258 L 504 246 L 536 250" fill="none" stroke="#16a34a" strokeWidth="3" transform="translate(0 -8)" />
+        <path d="M 88 310 L 120 316 L 152 309 L 184 322 L 216 318 L 248 330 L 280 326 L 312 338 L 344 334 L 376 348 L 408 344 L 440 356 L 472 352 L 504 364 L 536 360" fill="none" stroke="#dc2626" strokeWidth="3" transform="translate(0 -8)" />
+        <g transform="translate(330 312)">
+          <text x="0" y="0" className="fill-muted-foreground text-[11px]">High RVOL: up or down</text>
+        </g>
+      </svg>
+      <figcaption className="mt-2 text-sm text-muted-foreground">
+        Illustrative only: the volume bars show unusually active trading, while two different price paths
+        demonstrate that high RVOL measures participation, not direction.
+      </figcaption>
+    </figure>
+  );
+}
+
 export function AtrLearningVisual({ kind }: AtrLearningVisualProps) {
+  if (kind === 'rvol') return <RvolFigure />;
   return kind === 'volatility' ? <VolatilityFigure /> : <StopLossFigure />;
 }

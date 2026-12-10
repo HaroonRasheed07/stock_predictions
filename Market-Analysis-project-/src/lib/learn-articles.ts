@@ -44,7 +44,7 @@ export interface LearnArticle {
     sections: Array<{
       heading: string;
       content: string;
-      visual?: 'volatility' | 'stop-loss';
+      visual?: 'volatility' | 'stop-loss' | 'rvol';
       calculator?: boolean;
       /** Additional paragraphs, each rendered as its own block. */
       paragraphs?: string[];
@@ -119,7 +119,7 @@ const articles: Record<string, LearnArticle> = {
             { heading: 'Momentum Indicators', content: 'RSI (Relative Strength Index) and MACD (Moving Average Convergence Divergence) measure the speed and magnitude of price movements. They help identify overbought or oversold conditions — see [what is RSI](/learn/what-is-rsi) and [what is MACD](/learn/what-is-macd).' },
             { heading: 'Trend Indicators', content: 'Moving averages ([SMA and EMA](/learn/sma-vs-ema)) and [ADX](/learn/what-is-adx) smooth price data to reveal the underlying trend direction and strength.' },
             { heading: 'Volatility Indicators', content: '[Bollinger Bands](/learn/what-are-bollinger-bands) and [ATR](/learn/what-is-atr) (Average True Range) measure how much prices fluctuate, helping traders set stop-loss levels and understand risk.' },
-            { heading: 'Volume Indicators', content: 'OBV and Volume Profile help confirm trends by analyzing whether volume supports price movements.' },
+            { heading: 'Volume Indicators', content: 'OBV and Volume Profile help confirm trends by analyzing whether volume supports price movements. [Relative volume (RVOL)](/learn/relative-volume-rvol-explained) compares current activity with a normal baseline, but does not reveal price direction by itself.' },
           ],
         },
         {
@@ -4078,6 +4078,227 @@ const articles: Record<string, LearnArticle> = {
           answer:
             'The U.S. Department of the Treasury publishes daily Treasury par yield curve rates on its official website.',
         },
+      ],
+    },
+  },
+  'relative-volume-rvol-explained': {
+    slug: 'relative-volume-rvol-explained',
+    title: 'What Is Relative Volume (RVOL)? Formula, Examples & How to Use It',
+    description: 'Learn what relative volume (RVOL) means, how to calculate it, what high RVOL indicates, and how to use unusual stock volume with price action.',
+    h1: 'What Is Relative Volume (RVOL)? Formula, Examples & How to Use It',
+    publishedAt: '2026-12-10',
+    updatedAt: '2026-12-10',
+    author: 'Haroon Rasheed',
+    readingTime: '10 min',
+    tags: ['relative volume', 'RVOL', 'trading volume', 'technical indicators'],
+    relatedTickers: ['AAPL', 'NVDA', 'TSLA'],
+    relatedArticles: ['what-is-rsi', 'what-is-macd', 'what-is-atr', 'support-and-resistance-explained', 'how-to-analyze-a-stock', 'what-is-stock-sentiment'],
+    faqSchema: false,
+    coverImage: {
+      src: '/learn/relative-volume-rvol-explained/cover',
+      alt: 'Educational graphic explaining relative trading volume and price direction',
+    },
+    toolLinks: [
+      { href: '/markets/stock/technical', label: 'Explore technical analysis and volume context' },
+      { href: '/markets/brief', label: 'Open a stock research brief' },
+      { href: '/methodology', label: 'Review the StockVantex methodology' },
+    ],
+    resources: [
+      { href: '/learn/support-and-resistance-explained', label: 'Support and Resistance Explained' },
+      { href: '/learn/what-is-rsi', label: 'Relative Strength Index (RSI)' },
+      { href: '/learn/what-is-macd', label: 'Moving Average Convergence Divergence (MACD)' },
+      { href: '/learn/what-is-atr', label: 'Average True Range (ATR)' },
+      { href: '/learn/how-to-analyze-a-stock', label: 'How to Analyze a Stock' },
+      { href: '/learn/what-is-stock-sentiment', label: 'Stock Market Sentiment' },
+    ],
+    content: {
+      intro: 'A stock suddenly starts trading much more actively than usual. Its price begins moving and investors start paying attention. How can you tell whether that activity is genuinely unusual or simply normal for that particular stock? **Relative Volume (RVOL)** puts current trading volume in context.',
+      introParagraphs: [
+        'RVOL compares the shares traded in the current period with the typical number traded over a selected historical period. It helps turn a raw volume number into a ratio that is easier to compare across stocks.',
+        'Five million shares may be routine for a large, heavily traded company but unusual for a smaller company. RVOL helps readers see that difference without assuming that higher activity automatically means a bullish or bearish outcome.',
+      ],
+      sections: [
+        {
+          heading: 'What Is Relative Volume (RVOL) in Stocks?',
+          content: 'Relative volume is a technical analysis measure that compares a stock’s current trading volume with its average trading volume over a selected period.',
+          paragraphs: [
+            'It answers a practical question: **is this stock being traded more or less actively than usual?**',
+            'An RVOL reading of 1.0 means activity matches the selected average. A reading of 2.0 means twice the average, while 0.5 means approximately half the average.',
+          ],
+          afterList: 'RVOL measures participation and trading activity. It does not reveal whether buyers or sellers are dominant, and it does not determine the next direction of price.',
+        },
+        {
+          heading: 'How Is Relative Volume Calculated?',
+          content: 'The basic daily RVOL formula is:',
+          blocks: [
+            { type: 'p', text: '**RVOL = Current Trading Volume ÷ Average Trading Volume**' },
+            { type: 'p', text: 'Suppose a stock normally trades 2,000,000 shares per session and currently trades 5,000,000 shares.' },
+          ],
+          subsections: [
+            {
+              heading: 'Worked calculation',
+              content: 'Using the formula:',
+              table: {
+                headers: ['Input', 'Value'],
+                rows: [
+                  ['Average daily volume', '2,000,000 shares'],
+                  ['Current volume', '5,000,000 shares'],
+                  ['Calculation', '5,000,000 ÷ 2,000,000'],
+                  ['RVOL', '2.5'],
+                ],
+              },
+              afterList: 'The stock is trading at 2.5 times its normal daily volume. Its activity is 150% higher than the comparison average, not 250% of the comparison average. Traders commonly test 10-day, 20-day, or 50-day averages, but each setting represents a different baseline.',
+            },
+          ],
+        },
+        {
+          heading: 'Daily RVOL vs. Intraday RVOL',
+          content: 'Daily RVOL and intraday RVOL measure different things.',
+          subsections: [
+            {
+              heading: 'Daily relative volume',
+              content: 'Daily RVOL compares today’s cumulative volume with the average total volume of a selected number of previous sessions.',
+              table: {
+                headers: ['Measurement', 'Volume'],
+                rows: [
+                  ['Average daily volume', '3 million shares'],
+                  ['Today’s volume', '6 million shares'],
+                  ['Daily RVOL', '2.0'],
+                ],
+              },
+              afterList: 'A completed or nearly completed daily reading is more stable because it reflects a larger share of the full session.',
+            },
+            {
+              heading: 'Intraday RVOL at time',
+              content: 'Trading volume is usually concentrated near the market open and close. Comparing 10:30 AM volume with a full-day average can therefore be misleading. Time-adjusted intraday RVOL compares today’s volume so far with the average volume recorded by the same time on previous sessions.',
+              table: {
+                headers: ['Input', 'Value'],
+                rows: [
+                  ['Volume today by 10:30 AM', '1.2 million shares'],
+                  ['Average volume by 10:30 AM', '400,000 shares'],
+                  ['Intraday RVOL', '1,200,000 ÷ 400,000 = 3.0'],
+                ],
+              },
+              afterList: 'The intraday result is 3.0, even though the stock will probably not finish the day at three times its normal total volume.',
+            },
+          ],
+        },
+        {
+          heading: 'How to Interpret RVOL Readings',
+          content: 'RVOL ranges are descriptive guidelines rather than universal trading rules.',
+          table: {
+            headers: ['RVOL reading', 'General interpretation'],
+            rows: [
+              ['Below 0.5', 'Much lower than normal activity'],
+              ['0.5–1.0', 'Below-average activity'],
+              ['Around 1.0', 'Normal trading activity'],
+              ['1.0–1.5', 'Slightly above average'],
+              ['1.5–2.0', 'Noticeably higher activity'],
+              ['2.0–3.0', 'Significantly higher activity'],
+              ['Above 3.0', 'Unusually high activity'],
+            ],
+          },
+          paragraphs: [
+            'A stock with RVOL 1.8 may be meaningful if it normally trades steadily. Another stock may regularly reach 2.5 because of its market schedule or trading characteristics. The baseline period and the stock’s normal liquidity matter.',
+          ],
+          visual: 'rvol',
+        },
+        {
+          heading: 'Why Trading Volume May Be Unusually High',
+          content: 'Several events can increase participation:',
+          list: {
+            items: [
+              '**Company earnings:** Results, guidance, or surprises can attract buyers and sellers.',
+              '**Breaking company news:** Acquisitions, management changes, regulatory decisions, product announcements, or contracts can change expectations.',
+              '**Technical breakouts:** A move through [support and resistance levels](/learn/support-and-resistance-explained) may attract increased participation.',
+              '**Institutional trading:** Large transactions can raise volume, but RVOL alone cannot reveal which side initiated them.',
+              '**Market-wide events:** Interest-rate decisions, economic reports, and broad market moves can affect many stocks at once.',
+            ],
+          },
+          afterList: 'Understanding the catalyst is as important as noticing the ratio. A volume spike with no clear explanation may warrant further investigation rather than an immediate decision.',
+        },
+        {
+          heading: 'Does High Relative Volume Mean a Stock Will Go Up?',
+          content: 'No. High RVOL does not automatically mean bullish momentum.',
+          paragraphs: [
+            'Every completed stock transaction has a buyer and a seller. Volume counts shares traded; it does not count which side is controlling the next price movement.',
+            'In one example, a stock rises through resistance while RVOL reaches 2.4. The reading shows strong participation behind the move, but it does not guarantee that the breakout will hold.',
+            'In another example, a stock falls through support with RVOL 3.1. The same level of elevated activity may represent strong selling rather than demand.',
+          ],
+          afterList: 'Compare RVOL with price direction, candle structure, key levels, and broader market conditions before interpreting it.',
+        },
+        {
+          heading: 'How to Identify Unusual Trading Activity',
+          content: 'Use RVOL as one step in a repeatable research process.',
+          list: {
+            ordered: true,
+            items: [
+              '**Screen for above-average activity:** RVOL above 1.5 or 2.0 can narrow the list, but extremely low-liquidity stocks can create ratios that look dramatic.',
+              '**Check price movement:** Determine whether price is rising, falling, or moving sideways. High volume with little price movement may indicate disagreement around a price level.',
+              '**Look for a catalyst:** Review earnings, company announcements, market news, and sector developments.',
+              '**Map support and resistance:** Examine whether elevated activity occurs near a meaningful level rather than in the middle of a range.',
+              '**Confirm with other evidence:** Combine RVOL with momentum, trend, volatility, and liquidity information.',
+            ],
+          },
+        },
+        {
+          heading: 'How to Combine RVOL With Other Indicators',
+          content: 'Relative volume is most useful as a confirmation or screening layer. It can add participation context to indicators that measure price behavior.',
+          subsections: [
+            { heading: 'Relative Strength Index (RSI)', content: '[RSI](/learn/what-is-rsi) measures recent momentum. An RSI increase alongside high RVOL may show that both price momentum and participation are rising, although strong trends can keep RSI elevated.' },
+            { heading: 'MACD', content: '[MACD](/learn/what-is-macd) compares moving averages to describe momentum changes. High RVOL can help you assess whether a MACD crossover is occurring with substantial market participation.' },
+            { heading: 'ATR and volatility', content: '[ATR](/learn/what-is-atr) measures typical price movement. RVOL describes activity, while ATR describes movement. The same volume ratio can accompany a quiet session or a highly volatile session.' },
+            { heading: 'Moving averages', content: 'A stock trading above a rising moving average with high volume may offer stronger trend context than a high-RVOL move with no clear trend. Moving averages can confirm trend but also lag current price.' },
+            { heading: 'Support and resistance', content: 'RVOL near a breakout or breakdown can show whether more traders are participating near a level. It does not prevent false breaks or guarantee that the level will hold.' },
+          ],
+        },
+        {
+          heading: 'Relative Volume vs. Average Volume',
+          content: 'Average volume and relative volume answer different questions.',
+          paragraphs: [
+            'Average volume shows how many shares a stock typically trades during a chosen period. RVOL shows how current activity compares with that baseline.',
+          ],
+          table: {
+            headers: ['Measurement', 'Stock A', 'Stock B'],
+            rows: [
+              ['Average daily volume', '10 million', '2 million'],
+              ['Current daily volume', '15 million', '6 million'],
+              ['RVOL', '1.5', '3.0'],
+            ],
+          },
+          afterList: 'Stock A trades 15 million shares, but Stock B is proportionally more active at three times its normal level. This makes RVOL useful when comparing unusual participation across stocks with very different liquidity.',
+        },
+        {
+          heading: 'Common RVOL Mistakes',
+          content: 'Several interpretations can lead to misleading conclusions.',
+          list: {
+            ordered: true,
+            items: [
+              '**Treating high RVOL as automatically bullish:** Volume does not reveal buyer-versus-seller dominance.',
+              '**Comparing intraday volume with a full-day average:** Use time-adjusted RVOL for the same point in previous sessions.',
+              '**Ignoring liquidity:** Low average volume can create large ratios after relatively few shares trade.',
+              '**Chasing every volume spike:** Spikes can be short-lived or caused by reversal activity. Look for repeated evidence.',
+              '**Using RVOL without context:** Earnings, market-wide events, and news can explain unusual volume and change its meaning.',
+            ],
+          },
+        },
+      ],
+      keyTakeaways: [
+        'RVOL compares current trading volume with a selected historical average.',
+        'RVOL = current volume ÷ average volume.',
+        'Daily RVOL and time-adjusted intraday RVOL use different baselines.',
+        'High RVOL indicates unusual participation, not a guaranteed price direction.',
+        'Use RVOL with price action, catalysts, liquidity, and other technical indicators.',
+      ],
+      limitations: 'RVOL is a descriptive indicator calculated from historical and current trading activity. It does not predict future returns or identify the initiator of trades with certainty. Always consider data quality, comparison period, liquidity, price action, and market context.',
+      faq: [
+        { question: 'What does RVOL mean in stocks?', answer: 'RVOL stands for Relative Volume. It compares current trading volume with average volume over a selected period, showing whether activity is higher or lower than normal.' },
+        { question: 'Is an RVOL of 2 good?', answer: 'An RVOL of 2 means volume is twice the comparison average. It may indicate unusually active trading, but its usefulness depends on price direction, liquidity, the comparison period, and market context.' },
+        { question: 'What does an RVOL of 0.5 mean?', answer: 'An RVOL of 0.5 means approximately half the normal volume for the selected comparison period.' },
+        { question: 'Is high relative volume bullish or bearish?', answer: 'Neither by itself. High RVOL shows increased participation. Price direction and market structure help determine whether the activity accompanies buying or selling pressure.' },
+        { question: 'What is the difference between RVOL and volume?', answer: 'Volume is the actual number of shares traded. RVOL expresses current volume relative to a historical average.' },
+        { question: 'How many days should be used to calculate relative volume?', answer: 'Common periods include 10, 20, and 50 trading sessions. A 20-period baseline is a practical starting point, but users should match the period to their timeframe and consistently use the same comparison method.' },
+        { question: 'Can beginners use relative volume?', answer: 'Yes. RVOL is easy to understand as a ratio, but it should be combined with price action and additional research rather than treated as a standalone trading signal.' },
       ],
     },
   },
