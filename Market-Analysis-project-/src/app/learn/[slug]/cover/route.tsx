@@ -60,6 +60,94 @@ export async function GET(_request: Request, { params }: RouteContext) {
   const logo = await getLogoDataUri();
   const lines = wrapTitle(title);
 
+  if (article?.slug === 'profitable-company-negative-cash-flow') {
+    return new ImageResponse(
+      (
+        <div
+          style={{
+            width: '100%',
+            height: '100%',
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between',
+            padding: '48px 64px',
+            backgroundImage:
+              'radial-gradient(circle at 82% 18%, rgba(96, 165, 250, 0.42), transparent 48%), linear-gradient(135deg, #071426 0%, #102A55 58%, #1D4ED8 100%)',
+            color: '#FFFFFF',
+          }}
+        >
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <img src={logo} width={276} height={46} alt="" />
+            <div
+              style={{
+                display: 'flex',
+                padding: '10px 24px',
+                borderRadius: 999,
+                background: 'rgba(255, 255, 255, 0.12)',
+                border: '2px solid rgba(255, 255, 255, 0.35)',
+                color: '#DBEAFE',
+                fontSize: 22,
+                fontWeight: 700,
+                letterSpacing: 2,
+              }}
+            >
+              FUNDAMENTAL ANALYSIS
+            </div>
+          </div>
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: 24 }}>
+            <div
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                width: 320,
+                padding: '24px 28px',
+                borderRadius: 18,
+                background: 'rgba(255, 255, 255, 0.10)',
+                border: '2px solid rgba(255, 255, 255, 0.28)',
+              }}
+            >
+              <div style={{ fontSize: 23, color: '#BFDBFE', fontWeight: 600 }}>INCOME STATEMENT</div>
+              <div style={{ fontSize: 58, marginTop: 8, color: '#86EFAC', fontWeight: 800 }}>+$100K</div>
+              <div style={{ fontSize: 22, marginTop: 4, color: '#DBEAFE' }}>Net income</div>
+            </div>
+            <div style={{ display: 'flex', fontSize: 54, color: '#93C5FD' }}>→</div>
+            <div
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                width: 320,
+                padding: '24px 28px',
+                borderRadius: 18,
+                background: 'rgba(255, 255, 255, 0.10)',
+                border: '2px solid rgba(255, 255, 255, 0.28)',
+              }}
+            >
+              <div style={{ fontSize: 23, color: '#BFDBFE', fontWeight: 600 }}>CASH FLOW STATEMENT</div>
+              <div style={{ fontSize: 58, marginTop: 8, color: '#FDA4AF', fontWeight: 800 }}>-$30K</div>
+              <div style={{ fontSize: 22, marginTop: 4, color: '#DBEAFE' }}>Operating cash flow</div>
+            </div>
+          </div>
+
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div style={{ display: 'flex', maxWidth: 900, fontSize: 32, lineHeight: 1.2, fontWeight: 700 }}>
+              Profitable on paper. Negative cash flow in practice.
+            </div>
+            <div style={{ display: 'flex', fontSize: 24, color: 'rgba(255, 255, 255, 0.65)' }}>StockVantex</div>
+          </div>
+        </div>
+      ),
+      {
+        width: WIDTH,
+        height: HEIGHT,
+        headers: {
+          'Content-Type': 'image/png',
+          'Cache-Control': 'public, max-age=31536000, s-maxage=31536000, immutable',
+        },
+      }
+    );
+  }
+
   return new ImageResponse(
     (
       <div

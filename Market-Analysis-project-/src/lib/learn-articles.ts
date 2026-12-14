@@ -1197,6 +1197,7 @@ const articles: Record<string, LearnArticle> = {
       'technical-vs-fundamental-analysis',
       'how-to-analyze-a-stock',
       'how-to-analyze-stock-risk',
+      'profitable-company-negative-cash-flow',
     ],
     toolLinks: [
       { href: '/learn/how-to-research-a-stock-before-buying', label: 'Use financial statements in stock research' },
@@ -1268,7 +1269,7 @@ const articles: Record<string, LearnArticle> = {
             { heading: 'Operating cash flow', content: 'Operating cash flow (CFO) measures cash generated or used by the company\'s main business activities. Under the indirect method, it starts with net income and adjusts for non-cash expenses and changes in working capital.' },
             { heading: 'Investing cash flow', content: 'Investing cash flow includes capital expenditure, acquisitions, asset sales, and purchases or sales of investments. Negative investing cash flow is not automatically bad for a growing company; the critical question is whether the investment is generating future economic returns.' },
             { heading: 'Financing cash flow', content: 'Financing cash flow covers borrowing, debt repayment, share issuance or repurchase, and dividends. Repeated debt issuance or share issuance may show that operations do not fund the company\'s needs.' },
-            { heading: 'Free cash flow', content: 'A common measure is free cash flow (FCF) = operating cash flow − capital expenditures. Definitions vary, so identify a company\'s exact definition. Positive FCF can fund debt repayment, investment, dividends, or share repurchases; negative FCF can be temporary or potentially unsustainable.' },
+            { heading: 'Free cash flow', content: 'A common measure is free cash flow (FCF) = operating cash flow − capital expenditures. Definitions vary, so identify a company\'s exact definition. Positive FCF can fund debt repayment, investment, dividends, or share repurchases; negative FCF can be temporary or potentially unsustainable. To see why profitable companies can report different cash-flow measures, read [Why Can a Profitable Company Have Negative Cash Flow?](/learn/profitable-company-negative-cash-flow).' },
           ],
         },
         {
@@ -1434,6 +1435,210 @@ const articles: Record<string, LearnArticle> = {
         { question: 'How do I know whether a company is financially healthy?', answer: 'Use consistent evidence across profitability, liquidity, leverage, and cash generation. Compare several reporting periods and industry peers, and read the filing notes for debt maturities and significant risks.' },
         { question: 'Which financial ratios matter most?', answer: 'Beginners should start with gross and net margins, operating margin, current or quick ratio, debt-to-equity, operating cash flow relative to net income, and free cash flow. The useful set depends on the industry.' },
         { question: 'Can financial statements predict stock prices?', answer: 'No. They provide historical evidence about a business, but share prices reflect future expectations, valuation, market conditions, and uncertainty. Statements are one part of research, not a price prediction.' },
+      ],
+    },
+  },
+  'profitable-company-negative-cash-flow': {
+    slug: 'profitable-company-negative-cash-flow',
+    title: 'Why Can a Profitable Company Have Negative Cash Flow? (5 Reasons Explained)',
+    description: 'Learn why a profitable company can have negative cash flow, what causes the gap between net income and cash flow, and how investors can identify financial warning signs.',
+    h1: 'Why Can a Profitable Company Have Negative Cash Flow? (5 Reasons Explained)',
+    publishedAt: '2026-12-14',
+    updatedAt: '2026-12-14',
+    author: 'Haroon Rasheed',
+    readingTime: '11 min',
+    tags: ['cash flow', 'net income', 'working capital', 'fundamental analysis'],
+    relatedTickers: [],
+    relatedArticles: [
+      'how-to-read-a-financial-statement-beginner',
+      'how-to-research-a-stock-before-buying',
+      'how-to-analyze-a-stock',
+      'technical-vs-fundamental-analysis',
+    ],
+    toolLinks: [
+      { href: '/learn/how-to-read-a-financial-statement-beginner', label: 'Review the three financial statements' },
+      { href: '/learn/how-to-research-a-stock-before-buying', label: 'Use cash flow in a stock research process' },
+      { href: '/methodology', label: 'Review StockVantex methodology' },
+    ],
+    resources: [
+      { href: 'https://www.sec.gov/edgar/search/', label: 'U.S. SEC — EDGAR company filings', external: true },
+      { href: 'https://www.investor.gov/introduction-investing/getting-started/researching-investments/reading-financial-statements', label: 'Investor.gov — Reading financial statements', external: true },
+      { href: '/learn/how-to-read-a-financial-statement-beginner', label: 'How to Read Financial Statements: A Beginner’s Guide' },
+      { href: '/learn/how-to-research-a-stock-before-buying', label: 'How to Research a Stock Before Buying' },
+      { href: '/learn/how-to-analyze-a-stock', label: 'How to Analyze a Stock' },
+      { href: '/learn/technical-vs-fundamental-analysis', label: 'Fundamental vs. Technical Analysis' },
+    ],
+    aboutNote: {
+      heading: 'About This Guide',
+      paragraphs: [
+        'This guide was written and maintained by Haroon Rasheed, creator of StockVantex. It explains general financial-accounting concepts and uses an original fictional example for educational calculations.',
+        'The figures in the worked example do not describe a real company or security. This article does not claim that StockVantex independently calculates company net income, operating cash flow, free cash flow, or fundamental valuation.',
+      ],
+    },
+    faqSchema: false,
+    content: {
+      intro: 'A company can report net income and still experience negative cash flow. Accounting profit follows revenue-recognition and expense rules, while cash flow tracks money entering and leaving the business during a reporting period.',
+      introParagraphs: [
+        'That difference can be temporary, such as when a growing business collects invoices slowly or funds additional inventory. It can also reflect a larger capital plan or a weak operating model. The answer depends on the type of cash flow, the balance-sheet changes behind it, and whether the pattern persists.',
+        'This guide distinguishes net income, operating cash flow, free cash flow, and the net change in cash, then explains five common reasons a profitable company can use more cash than it receives.',
+      ],
+      sections: [
+        {
+          heading: 'Four Measures Investors Should Not Confuse',
+          content: 'The phrase “negative cash flow” can refer to three different calculations. Each answers a separate question.',
+          table: {
+            headers: ['Measure', 'What it measures', 'Common meaning of a negative result'],
+            rows: [
+              ['Net income', 'Accounting profit on the income statement', 'Revenue was less than expenses under the applicable accounting rules'],
+              ['Operating cash flow (CFO)', 'Cash generated or used by operating activities', 'Core operations used more cash than they received during the period'],
+              ['Free cash flow (FCF)', 'Operating cash flow minus capital expenditures', 'Operations did not generate enough cash to cover capital spending'],
+              ['Net change in cash', 'Cash and cash equivalents after operating, investing, and financing activity', 'Total cash declined after all three sections of the cash flow statement'],
+            ],
+          },
+          paragraphs: [
+            'Net income is not the same as cash. Revenue can be recognized before a customer pays, and expenses can include non-cash items such as depreciation. CFO begins with net income under the indirect method and adjusts for non-cash items and changes in operating assets and liabilities.',
+            'A common FCF calculation is **FCF = operating cash flow − capital expenditures**. Companies may use a broader or narrower definition, so read its reconciliation rather than assuming every source uses the same formula.',
+          ],
+        },
+        {
+          heading: '1. Customers Pay Their Invoices Later',
+          content: 'Under accrual accounting, a sale can create revenue and an accounts-receivable balance before the company receives customer cash.',
+          paragraphs: [
+            'For example, a software provider earns $100,000 of service revenue in a quarter and permits customers 60 days to pay. Net income may include the revenue, but the cash flow statement shows an increase in accounts receivable. In the indirect-method reconciliation, an increase in receivables reduces operating cash flow because collections lag earnings.',
+            'Faster revenue growth can therefore require progressively more cash to fund a larger receivable balance. Investors can compare receivables with revenue and review collection periods, aging schedules, bad-debt allowances, and customer concentration. A rise tied to a new credit program or a seasonal billing cycle may be manageable, while receivables growing much faster than revenue can indicate delayed collections or weak customer demand.',
+          ],
+        },
+        {
+          heading: '2. Inventory Growth Uses Operating Cash',
+          content: 'A company can spend cash on inventory before it sells the inventory and recognizes the related expense through cost of goods sold.',
+          paragraphs: [
+            'A retailer preparing for a holiday season might purchase $200,000 of products and hold them on the balance sheet as an asset. The purchase reduces operating cash flow under the cash-flow adjustment for inventory growth, even if the income statement does not recognize the full cost immediately. When the products sell, inventory decreases and cash may be collected from customers, but that benefit occurs later.',
+            'Compare inventory growth with sales, production volume, and inventory turnover. Temporary buildup for a planned launch or seasonal demand can be reasonable. Persistently rising inventory accompanied by falling sales or longer selling periods may signal overbuying, obsolete stock, or weaker demand.',
+          ],
+        },
+        {
+          heading: '3. Expansion Requires Capital Expenditures',
+          content: 'A growing company may invest in factories, warehouses, equipment, software, or production capacity. Those purchases are capital expenditures and appear in investing cash flow.',
+          paragraphs: [
+            'CapEx does not directly reduce operating cash flow. Instead, it is subtracted from CFO when calculating FCF. A company can therefore have positive operating cash flow and negative free cash flow because capital spending exceeded the cash generated by operations.',
+            'Negative FCF caused by an announced, measurable expansion is not automatically a warning sign. Investors should still evaluate the project cost, expected capacity or efficiency, funding source, completion risk, and any evidence that the investment is producing demand or economic returns. Repeated spending without a clear strategic result can become more concerning.',
+          ],
+        },
+        {
+          heading: '4. Operating Assets and Liabilities Change Faster Than Profit',
+          content: 'Working capital describes the cash tied up in short-term operating requirements. A simple balance-sheet measure is **working capital = current assets − current liabilities**; cash-flow analysis also examines the specific changes that affect operations.',
+          paragraphs: [
+            'An increase in accounts receivable or inventory uses cash. Prepaid expenses can also use cash when a company pays for future benefits. Accounts payable work differently: decreasing accounts payable generally uses cash because the company pays prior obligations, while increasing accounts payable provides a temporary operating-cash benefit by delaying supplier payment.',
+            'A growing distributor may need inventory sooner, maintain more warehouse capacity, and provide longer customer credit. Even with positive net income, those changes can produce negative CFO. Compare working-capital items with revenue and operating costs across several quarters. Sustainable growth does not require a constantly increasing cash burden per sales dollar.',
+          ],
+          table: {
+            headers: ['Operating change', 'Cash-flow effect', 'Why'],
+            rows: [
+              ['Increase in accounts receivable', 'Uses cash', 'Revenue was recognized before collection'],
+              ['Increase in inventory', 'Uses cash', 'Purchases or production preceded sales'],
+              ['Increase in accounts payable', 'Provides cash benefit', 'Cash payment to suppliers was delayed'],
+              ['Decrease in accounts payable', 'Uses cash', 'Supplier obligations were settled'],
+              ['Depreciation expense', 'Added back to CFO', 'It is a non-cash income-statement expense'],
+            ],
+          },
+        },
+        {
+          heading: '5. Debt, Dividends, and Other Financing Uses Consume Total Cash',
+          content: 'A company can report positive operating cash flow but still reduce its total cash balance through financing activities.',
+          paragraphs: [
+            'Debt repayments and dividends normally appear in financing cash flow. Share repurchases can also reduce cash. These obligations do not directly make operating cash flow negative, but they can produce a negative net change in cash after investing and financing activity is included.',
+            'For example, a company might generate $300,000 of CFO, repay $250,000 of debt, and pay $100,000 of dividends. Its operating performance is positive, while debt and dividend payments contribute to a total cash decline. Investors should distinguish the source of the decline and review debt maturities, interest costs, covenants, liquidity, and whether distributions are supported by recurring operating cash.',
+          ],
+        },
+        {
+          heading: 'Fictional Numerical Example',
+          content: 'This fully reconciled example describes Northstar Manufacturing, an imaginary US company. It is provided for education only and does not represent a real company.',
+          table: {
+            headers: ['Income statement item', 'Amount'],
+            rows: [
+              ['Revenue', '$500,000'],
+              ['Total expenses, including depreciation, interest, and taxes', '$400,000'],
+              ['Net income', '$100,000'],
+            ],
+          },
+          blocks: [
+            { type: 'table', headers: ['Operating cash flow reconciliation', 'Adjustment'], rows: [
+              ['Net income', '+$100,000'],
+              ['Depreciation', '+$20,000'],
+              ['Increase in accounts receivable', '-$80,000'],
+              ['Increase in inventory', '-$50,000'],
+              ['Decrease in accounts payable', '-$20,000'],
+              ['Operating cash flow', '-$30,000'],
+            ] },
+            { type: 'p', text: 'The reconciliation is internally consistent: $100,000 + $20,000 − $80,000 − $50,000 − $20,000 = −$30,000. The company reports a $100,000 profit but generates negative operating cash flow because customer collections, inventory purchases, and supplier payments consumed cash.' },
+            { type: 'p', text: 'If the company also spends $40,000 on capital expenditures, its free cash flow is: **−$30,000 − $40,000 = −$70,000**. The −$30,000 CFO and −$70,000 FCF are not interchangeable: FCF includes the additional $40,000 investing outflow.' },
+          ],
+        },
+        {
+          heading: 'Is Negative Cash Flow Always a Bad Sign?',
+          content: 'No. The reason, duration, and funding capacity determine whether negative cash flow is an investment warning.',
+          table: {
+            headers: ['Result', 'Possible interpretation', 'Question to investigate'],
+            rows: [
+              ['Negative CFO', 'Customers are paying late, inventory or payables are moving unfavorably, or core operations are losing cash', 'What balance-sheet change caused the difference from net income?'],
+              ['Negative FCF', 'CapEx exceeded CFO, or operations are not funding capital needs', 'Is the spending temporary and productive, or recurring without returns?'],
+              ['Negative net change in cash', 'Operating, investing, and financing activities reduced total cash', 'Which cash-flow section was responsible, and is liquidity sufficient?'],
+              ['Persistently negative CFO', 'The core operating model may not generate enough cash', 'Does the company rely on borrowing or issuing shares to continue operations?'],
+            ],
+          },
+          paragraphs: [
+            'A startup or rapidly expanding manufacturer may accept negative FCF while building capacity. A mature business with repeated negative CFO, rising receivables, declining collections, and no clear growth plan presents a different risk profile.',
+            'For a broader statement-by-statement framework, see [How to Read Financial Statements: A Beginner’s Guide](/learn/how-to-read-a-financial-statement-beginner). It explains how the income statement, balance sheet, and cash flow statement fit together.',
+          ],
+        },
+        {
+          heading: 'Cash-Flow Warning Signs Investors Can Check',
+          content: 'Compare the financial statements together and examine several reporting periods. No single ratio establishes that a company is safe or unsafe.',
+          subsections: [
+            { heading: 'Compare net income with operating cash flow', content: 'Calculate CFO ÷ net income as a diagnostic conversion ratio. If net income is $200 million and CFO is $160 million, the ratio is $160 million ÷ $200 million = 0.80. It does not prove cash quality, but repeated periods far below 1.0 deserve explanation.' },
+            { heading: 'Trace changes in receivables and inventory', content: 'Compare receivables and inventory with revenue growth. Rapid growth in either item can show that sales are not converting into cash or that stock is accumulating ahead of demand.' },
+            { heading: 'Review free cash flow after maintenance spending', content: 'A common FCF formula is CFO minus CapEx. One disclosure may include growth and maintenance spending together, so read capital-expenditure commentary and compare maintenance needs with available cash.' },
+            { heading: 'Check debt and near-term liquidity', content: 'Review cash and equivalents, short-term debt, current liabilities, debt maturities, interest expense, and covenant disclosures. Negative cash flow may be manageable with substantial liquidity or difficult to manage without it.' },
+            { heading: 'Look for repeat patterns across quarters and years', content: 'Seasonality and one-time customer payments can distort a short period. Compare at least several annual reports and recent quarters, using consistent accounting periods and definitions.' },
+          ],
+        },
+        {
+          heading: 'Where to Find the Information in SEC Filings',
+          content: 'U.S. public companies report annual results in Form 10-K and interim results in Form 10-Q. Both are available in the SEC’s EDGAR database.',
+          paragraphs: [
+            'The cash flow statement separates operating, investing, and financing activities. Operating activity explains cash from the core business, investing activity includes capital expenditures and asset or investment transactions, and financing activity includes debt issuance or repayment, share transactions, and dividends.',
+            'Read the accompanying balance sheet and notes for receivable aging, inventory accounting, debt maturities, lease obligations, and capital commitments. Management’s discussion can explain major movements, but it should be checked against the filed numbers rather than accepted as the complete evidence.',
+            'For a full research sequence, use [How to Research a Stock Before Buying](/learn/how-to-research-a-stock-before-buying). For the difference between market indicators and company-financial evidence, see [Fundamental vs. Technical Analysis](/learn/technical-vs-fundamental-analysis).',
+          ],
+        },
+        {
+          heading: 'Frequently Asked Questions',
+          content: 'These answers summarize the distinction between accounting profit and cash generation.',
+          list: { ordered: true, items: [
+            'Can a company be profitable and have negative cash flow? Yes. Positive net income can coexist with cash used for receivables, inventory, capital spending, debt repayment, or dividends.',
+            'Why can operating cash flow be negative when net income is positive? Working-capital increases and non-cash accounting adjustments can make CFO lower than net income.',
+            'Is negative free cash flow always a warning sign? No. It may reflect expansion or long-term investment, but recurring negative FCF needs an explanation and sufficient funding.',
+            'What is the difference between negative CFO and negative FCF? CFO measures the cash effect of operations. FCF subtracts capital expenditures, so a company can have positive CFO and negative FCF.',
+            'Can a profitable company run out of cash? Yes. Repeated cash use, weak collections, large obligations, or limited financing capacity can reduce liquidity even while the income statement remains profitable.',
+            'How many reporting periods should investors examine? Compare several quarters and annual periods. A short period can be seasonal or unusually affected by one-time payments.',
+          ] },
+        },
+      ],
+      keyTakeaways: [
+        'Net income is accounting profit; it is not interchangeable with operating cash flow or cash balance.',
+        'CFO adjusts net income for non-cash items and changes in operating assets and liabilities.',
+        'Increases in receivables and inventory generally use cash, while an increase in accounts payable can provide a temporary cash benefit.',
+        'Free cash flow equals operating cash flow minus capital expenditures, and negative FCF can reflect investment rather than failed operations.',
+        'Debt repayments and dividends affect financing cash flow and the net change in cash, not CFO directly.',
+      ],
+      limitations: 'This article is for educational and informational purposes only. It does not provide investment advice or personalized recommendations. Financial statements contain estimates and historical information, and they do not guarantee future performance. The Northstar Manufacturing example is fictional. StockVantex may provide technical, news-sentiment, risk, and opportunity tools, but this article does not describe or imply independent fundamental-analysis calculations.',
+      faq: [
+        { question: 'Can a company be profitable but have negative cash flow?', answer: 'Yes. Positive net income may coexist with negative cash flow when customers have not paid, inventory or operating assets grow, capital spending exceeds operating cash, or financing uses reduce total cash.' },
+        { question: 'Why is operating cash flow negative when net income is positive?', answer: 'Operating cash flow can be negative when increases in receivables or inventory and cash payments for operating obligations exceed net income and non-cash adjustments.' },
+        { question: 'Is negative free cash flow always a bad sign?', answer: 'No. It can result from productive expansion or required equipment purchases. It is more concerning when it persists, lacks a clear investment plan, or requires repeated borrowing or share issuance.' },
+        { question: 'What is the difference between negative operating cash flow and negative free cash flow?', answer: 'Negative operating cash flow means the core operating activities used more cash than they generated. Negative free cash flow also subtracts capital expenditures, so a company can have positive operating cash flow but negative free cash flow.' },
+        { question: 'Can a profitable company run out of cash?', answer: 'Yes. Persistent working-capital needs, large obligations, weak collections, or high cash investment can reduce liquidity despite positive net income.' },
+        { question: 'How many years of cash flow should investors examine?', answer: 'Review several annual periods and recent quarters where available. This helps separate temporary or seasonal movements from repeated operating problems.' },
       ],
     },
   },
