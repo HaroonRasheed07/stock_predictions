@@ -3696,14 +3696,14 @@ const articles: Record<string, LearnArticle> = {
   },
   'what-is-a-stock-market-correction': {
     slug: 'what-is-a-stock-market-correction',
-    title: 'What Is a Stock Market Correction? A Practical Investor Guide',
+    title: 'What Is a Stock Market Correction? 10% Rule & Examples',
     description:
-      'Learn what a stock market correction means, why it happens, how it differs from a bear market, and what to examine before buying declining stocks.',
-    h1: 'What Is a Stock Market Correction? How to Understand Risk Before Buying the Dip',
+      'Learn what a stock market correction means, how to measure a 10% decline, and how corrections differ from pullbacks and bear markets.',
+    h1: 'What Is a Stock Market Correction? Meaning, Threshold & Examples',
     publishedAt: '2026-11-07',
-    updatedAt: '2026-11-07',
+    updatedAt: '2026-12-15',
     author: 'Haroon Rasheed',
-    readingTime: '9 min',
+    readingTime: '13 min',
     tags: ['stock market correction', 'market correction explained', 'buying the dip', 'stock market volatility'],
     relatedTickers: ['AAPL', 'NVDA'],
     relatedArticles: [
@@ -3730,6 +3730,21 @@ const articles: Record<string, LearnArticle> = {
         external: true,
       },
       {
+        href: 'https://fred.stlouisfed.org/series/SP500',
+        label: 'FRED — S&P 500 daily closing data (source: S&P Dow Jones Indices)',
+        external: true,
+      },
+      {
+        href: 'https://www.federalreserve.gov/publications/2022-may-financial-stability-report-asset-valuation.htm',
+        label: 'Federal Reserve — May 2022 Financial Stability Report: Asset Valuations',
+        external: true,
+      },
+      {
+        href: 'https://www.federalreserve.gov/publications/2022-november-financial-stability-report-asset-valuations.htm',
+        label: 'Federal Reserve — November 2022 Financial Stability Report: Asset Valuations',
+        external: true,
+      },
+      {
         href: 'https://www.investor.gov/introduction-investing/getting-started/asset-allocation',
         label: 'Investor.gov — Asset Allocation and Diversification',
         external: true,
@@ -3739,49 +3754,139 @@ const articles: Record<string, LearnArticle> = {
     ],
     content: {
       intro:
-        'A stock market correction can change the mood of investors very quickly. After a period of rising prices, the market begins to decline. Headlines become more negative, investors start questioning valuations, and stocks that recently appeared strong can experience significant losses.',
+        'When a U.S. stock index such as the S&P 500 falls about 10% or more from a recent peak, financial coverage commonly calls the decline a market correction. The label describes how far prices have fallen; it does not tell you whether the decline is over.',
       introParagraphs: [
-        'Some investors see a correction as an opportunity to buy shares at lower prices. Others worry that the decline could become a much larger market downturn.',
-        'Both reactions are understandable, but neither should be the starting point for an investment decision.',
-        'A falling stock price does not automatically make a company undervalued. Equally, a market decline does not automatically mean that every investor should sell.',
-        'The more useful approach is to understand what a correction means, identify what is driving the decline, and examine whether the underlying investment risks have changed.',
+        'The benchmark and its previous high matter: a 10% drop in one stock is not automatically a broad-market correction. Learn how to identify and calculate the decline, what the label does and does not mean, and how past S&P 500 corrections unfolded.',
       ],
       sections: [
         {
           heading: 'What Is a Stock Market Correction?',
           content:
-            'A stock market correction is generally understood as a decline of at least 10% from a recent high.',
+            'A stock market correction is a commonly used description for a decline of roughly 10% or more from a recent peak. In the United States, commentators often apply the term to a broad index such as the S&P 500 or Nasdaq Composite.',
           paragraphs: [
             'The term is commonly used when discussing major market indexes, such as the [S&P 500](/learn/sp-500-etf-explained-voo-spy-ivv) or Nasdaq Composite. It can also describe a decline in an individual stock.',
-            'There is no single official rule that defines every market correction. The 10% threshold is a widely used convention rather than a precise prediction of how far prices will fall.',
-            'For example, imagine an index reaches 5,000 points and later declines to 4,500 points.',
-            'The calculation is:',
-            'Percentage decline = (5,000 \u2212 4,500) \u00f7 5,000 \u00d7 100 = 10%',
-            'The index has fallen 10% from its recent high and would generally be described as being in correction territory.',
-            'A correction can happen during an expanding economy, following an unusually strong rally, or when investors begin reassessing company earnings and economic expectations.',
-            'It does not automatically mean a recession has started.',
+            'There is no official, universal rule that defines every correction. The 10% threshold is a market convention, not a forecast, and it does not mean a decline will stop at 10% or that a recession has begun.',
           ],
         },
         {
-          heading: 'Correction vs. Bear Market vs. Market Crash',
+          heading: 'How to Identify a Stock Market Correction',
           content:
-            'These terms are often used in financial headlines, but they describe different degrees or types of market decline.',
-          table: {
-            headers: ['Term', 'Common description'],
-            rows: [
-              ['Pullback', 'A relatively modest decline from a recent high'],
-              ['Correction', 'A decline of approximately 10% or more'],
-              [
-                'Bear market',
-                'A prolonged period of falling prices and pessimistic sentiment; a 20% decline is a widely used benchmark',
-              ],
-              ['Market crash', 'A sudden and severe decline over a relatively short period'],
+            'To check whether an index has entered correction territory, compare its current level with the relevant high that came before the decline.',
+          list: {
+            ordered: true,
+            items: [
+              'Choose the index you are assessing, such as the S&P 500.',
+              'Find its recent significant peak before the sustained decline. Use the same price basis throughout—for example, closing levels rather than mixing an intraday high with a closing level.',
+              'Compare the index’s current level with that peak and calculate the percentage drop.',
+              'A decline of about 10% or more is commonly called a correction, though the convention is not an official universal rule.',
             ],
           },
           afterList: [
-            "The U.S. Securities and Exchange Commission's [Investor.gov glossary](https://www.investor.gov/introduction-investing/investing-basics/glossary/bear-market) describes a bear market as a period of declining stock prices and pessimistic sentiment, generally involving a broad index falling 20% or more over at least two months.",
-            'A correction and a bear market are not the same thing. A correction may recover before reaching the 20% threshold, or it may deepen into a more prolonged decline.',
-            'The important point is that a percentage threshold describes what has happened to prices. It does not tell investors what will happen next.',
+            'Worked example: suppose an index peaks at 4,800 and later closes at 4,320. The difference is 480 points; 480 divided by 4,800 equals 0.10, or a 10% decline. Measured from that peak, the index is in commonly defined correction territory.',
+            'The starting point is essential. Measuring from a nearby bounce or a different peak can produce a different percentage and misstate the drawdown.',
+          ],
+        },
+        {
+          heading: 'How to Calculate a Market Correction',
+          content:
+            'Use the same peak-to-current calculation whether you are checking an index or an individual security:',
+          paragraphs: [
+            '**Percentage Decline = ((Previous Peak - Current Level) / Previous Peak) × 100**',
+            'The following hypothetical examples all use a previous index peak of 5,000 points:',
+          ],
+          table: {
+            headers: ['Previous peak', 'Current level', 'Decline', 'Common interpretation'],
+            rows: [
+              ['5,000', '4,500', '10%', 'Common correction threshold'],
+              ['5,000', '4,250', '15%', 'A deeper correction; still below the usual 20% bear-market benchmark'],
+              ['5,000', '4,000', '20%', 'Commonly used bear-market threshold'],
+            ],
+          },
+          afterList: [
+            'These labels are conventions, not official market classifications. A 15% loss does not predict whether the market will recover or fall further; a decline that reaches 20% is commonly described as a bear market.',
+          ],
+        },
+        {
+          heading: 'Normal Volatility, Pullback, Correction, Bear Market, or Crash?',
+          content:
+            'Financial headlines use these terms to describe different sizes, durations, or speeds of decline. Except for commonly used percentage benchmarks, they do not have one binding definition across all sources.',
+          table: {
+            headers: ['Term', 'Common use', 'What it does not establish'],
+            rows: [
+              ['Normal volatility', 'Routine price fluctuations; volatility describes the size and frequency of moves', 'That a correction or trend change has started'],
+              ['Pullback', 'A short-term or relatively modest retreat; often less than 10%, with no universal cutoff', 'A standard percentage threshold'],
+              ['Correction', 'A decline of about 10% and below the common 20% bear-market benchmark', 'That prices have bottomed or will recover'],
+              [
+                'Bear market',
+                'A broad decline commonly measured at 20% or more from a recent high',
+                'A guaranteed recession or a particular duration',
+              ],
+              ['Market crash', 'A sudden, sharp, severe drop over a short period; no universal percentage cutoff', 'That the decline will have one specific cause or outcome'],
+            ],
+          },
+          afterList: [
+            "The SEC's [Investor.gov glossary](https://www.investor.gov/introduction-investing/investing-basics/glossary/bear-market) describes a bear market as a period of declining prices and pessimistic sentiment, generally involving a broad index falling 20% or more over at least two months. Other market commentary may use the 20% drawdown benchmark without the same duration wording.",
+            'A correction refers mainly to the size of a decline; a crash emphasizes how abruptly and severely prices fall. These labels can overlap, and none by itself tells investors what will happen next.',
+          ],
+        },
+        {
+          heading: 'Individual Stock Correction vs. Broad Market Correction',
+          content:
+            'An individual stock can fall 10% or more while the broader market is stable or rising. That is a decline in that company’s shares, not proof that the whole market is correcting.',
+          paragraphs: [
+            'To compare performance, measure the stock and the S&P 500 over the same dates using the same basis (for example, closing prices). If the stock falls much more than the index, check whether its sector also weakened. A sector-wide decline can have different drivers from broad market weakness, while a company-specific drop may follow earnings, guidance, debt, regulatory, or competitive news.',
+            'Relative performance is a clue, not a diagnosis. Review company filings, cash flow, debt, margins, and management guidance before deciding whether the investment case changed. See the guides to [stock risk analysis](/learn/how-to-analyze-stock-risk) and [stock volatility](/learn/what-is-stock-volatility) for more context.',
+          ],
+        },
+        {
+          heading: 'Historical S&P 500 Correction Examples',
+          content:
+            'These examples use S&P 500 daily closing levels, not intraday lows. The peak-to-trough percentages are calculated from the closes listed in the [FRED S&P 500 series](https://fred.stlouisfed.org/series/SP500), which identifies S&P Dow Jones Indices as its source. The price index excludes dividends.',
+          subsections: [
+            {
+              heading: 'February 2018: a brief correction',
+              content:
+                'The S&P 500 fell from a closing high of 2,872.87 on January 26 to 2,581.00 on February 8, 2018—a 10.16% decline.',
+              paragraphs: [
+                'Investors were reacting to inflation concerns and rising interest rates and Treasury yields, as well as volatility in bond markets. [Fidelity’s historical summary](https://www.fidelity.com/learning-center/smart-money/stock-market-correction) describes this correction as lasting less than two weeks. The index later closed above its January peak on August 24, 2018, although a separate, sharper selloff followed late that year.',
+              ],
+            },
+            {
+              heading: 'February–March 2020: a rapid pandemic selloff',
+              content:
+                'From its February 19 closing peak of 3,386.15 to its March 23 closing low of 2,237.40, the index lost 33.92%. This moved well beyond correction territory into a bear-market decline.',
+              paragraphs: [
+                'The COVID-19 public-health emergency and the sudden repricing of the economic outlook drove an exceptionally fast fall. The rebound was also rapid: the S&P 500 closed above its previous peak on August 18, 2020. The dates and values are daily index closes; they do not imply that investors could predict the recovery.',
+              ],
+            },
+            {
+              heading: 'January–October 2022: an extended bear-market decline',
+              content:
+                'The S&P 500 fell from a closing high of 4,796.56 on January 3 to 3,577.03 on October 12, 2022, a 25.43% decline.',
+              paragraphs: [
+                'Persistently high inflation, tighter monetary policy, higher Treasury yields, and increased uncertainty about economic growth contributed to pressure on equity valuations. The Federal Reserve’s [May 2022](https://www.federalreserve.gov/publications/2022-may-financial-stability-report-asset-valuation.htm) and [November 2022](https://www.federalreserve.gov/publications/2022-november-financial-stability-report-asset-valuations.htm) Financial Stability Reports discuss these market conditions. The index subsequently rebounded, but did not close above its January 2022 peak until January 19, 2024.',
+              ],
+            },
+          ],
+          afterList: [
+            'Historical recoveries show what happened after those particular declines; they do not establish when the next correction will end or how severe it will be.',
+          ],
+        },
+        {
+          heading: 'Does Every Correction Become a Bear Market?',
+          content:
+            'No. Some declines stabilize or recover before reaching 20%; others deepen into a bear market. A correction can become a bear market if the index falls further and reaches the commonly used 20% threshold.',
+          paragraphs: [
+            'A percentage threshold alone cannot distinguish a temporary pullback from deteriorating market conditions. Investors can monitor whether weakness is broadening across sectors, whether earnings expectations and company guidance are weakening, and whether economic or credit conditions are changing. These are factors to assess, not reliable timing signals.',
+            'The 10% correction convention does not predict the next move, and crossing 20% describes the size of the decline rather than what happens afterward.',
+          ],
+        },
+        {
+          heading: 'What Happens After a Stock Market Correction?',
+          content:
+            'There is no single pattern: prices may stabilize and recover, trade sideways while investors reassess new information, or keep falling.',
+          paragraphs: [
+            'The historical examples above show different paths and recovery timelines. Past market behavior is context, not a forecast of the next correction.',
           ],
         },
         {
@@ -3948,8 +4053,8 @@ const articles: Record<string, LearnArticle> = {
             '**Relative Strength Index (RSI):** Measures momentum on a scale from 0 to 100. Readings below 30 are commonly described as oversold, but oversold conditions do not guarantee an immediate recovery.',
             '**MACD:** Helps examine changes in trend and momentum through the relationship between moving averages.',
             '**Average True Range (ATR):** Measures price volatility and can help show whether a stock\u2019s typical trading range is expanding.',
-            '**Support and resistance:** Identify price areas where buying or selling activity has previously appeared. These levels can fail when market conditions change.',
-            '[Technical indicators](/learn/what-is-technical-analysis) should be interpreted together rather than treated as independent predictions.',
+            '**[Support and resistance](/learn/support-and-resistance-explained):** These levels identify price areas where buying or selling activity has previously appeared. They can fail when market conditions change.',
+            'The [technical indicators guide](/learn/technical-indicators-rsi-macd-moving-averages) and [technical analysis overview](/learn/what-is-technical-analysis) explain how to interpret these tools together rather than as independent predictions.',
           ],
         },
         {
@@ -3982,12 +4087,11 @@ const articles: Record<string, LearnArticle> = {
           ],
         },
         {
-          heading: 'Final Thoughts',
-          content: 'A stock market correction is a reminder that prices do not move in a straight line.',
+          heading: 'Bottom Line',
+          content:
+            'A correction is a peak-to-current decline commonly measured against a 10% threshold; it is not a signal that prices have bottomed.',
           paragraphs: [
-            'The most useful question is not simply how far the market has fallen. It is whether the decline has changed the underlying investment case and whether the remaining risk is acceptable.',
-            'Avoid treating every decline as an automatic buying opportunity or every negative headline as a reason to panic. Examine the fundamentals, valuation, technical conditions, news, and portfolio exposure before reaching a conclusion.',
-            'A careful research process cannot remove market risk, but it can help investors make more informed decisions when markets become uncertain.',
+            'Check the benchmark, measure from the relevant peak, and investigate whether the weakness is market-wide, sector-specific, or company-specific. No percentage threshold can remove investment risk or guarantee what comes next.',
           ],
         },
       ],
@@ -3999,6 +4103,16 @@ const articles: Record<string, LearnArticle> = {
           question: 'How much does the stock market need to fall to be in a correction?',
           answer:
             'A decline of approximately 10% from a recent high is the common definition. It is a convention, not a prediction that the decline will stop there.',
+        },
+        {
+          question: 'How do you calculate a stock market correction?',
+          answer:
+            'Subtract the current index level from its previous peak, divide by that peak, and multiply by 100. For example, a fall from 5,000 to 4,500 is a 10% decline.',
+        },
+        {
+          question: 'Can an individual stock be in correction territory when the market is not?',
+          answer:
+            'Yes. One stock can fall 10% because of company- or sector-specific news while a broad index such as the S&P 500 remains stable or rises.',
         },
         {
           question: 'Does every correction become a bear market?',
