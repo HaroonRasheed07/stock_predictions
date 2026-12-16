@@ -13,7 +13,8 @@
     "ga:checks": "node scripts/ga-checks.mjs",
     "signal:checks": "node scripts/signal-checks.mjs",
     "home:snapshot:checks": "node scripts/home-snapshot-checks.mjs",
-    "seo:regression": "node scripts/seo-regression.mjs"
+    "seo:regression": "node scripts/seo-regression.mjs",
+    "indexnow:checks": "node --conditions=react-server --experimental-strip-types scripts/indexnow-checks.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",
@@ -65,6 +66,7 @@
     "react-hook-form": "^7.61.1",
     "react-resizable-panels": "^2.1.9",
     "recharts": "^2.15.4",
+    "server-only": "^0.0.1",
     "sonner": "^1.7.4",
     "tailwind-merge": "^2.6.0",
     "tailwindcss-animate": "^1.0.7",
