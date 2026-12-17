@@ -10,7 +10,6 @@ import { fetchMarketOverview, type DiscoverStock } from '@/lib/api';
 import type { RsiRow } from '@/lib/home-snapshot';
 import { Sparkline } from '@/components/home/Sparkline';
 import { useMarketSnapshot } from '@/components/home/MarketSnapshotProvider';
-import { SnapshotStatus } from '@/components/home/SnapshotStatus';
 
 type TabKey = 'movers' | 'oversold' | 'overbought' | 'highRisk';
 
@@ -208,12 +207,11 @@ export function ScanTabs() {
           <h2 id="scan-heading" className="text-xl font-semibold md:text-2xl">
             Scan the universe
           </h2>
-          <SnapshotStatus compact />
         </div>
         <div className="mt-4 rounded-xl border border-border/60 bg-card p-6 text-sm text-muted-foreground">
           {snapshot.hasSnapshot
-            ? 'No scan buckets are available in this snapshot. Try refreshing the snapshot.'
-            : 'Waiting for the first complete snapshot.'}
+            ? 'No scan buckets are available. Try refreshing the data.'
+            : 'Waiting for market data.'}
         </div>
       </section>
     );
@@ -226,7 +224,7 @@ export function ScanTabs() {
   };
 
   const emptyCopy: Record<TabKey, string> = {
-    movers: 'No daily movers in this snapshot.',
+    movers: 'No daily movers available.',
     oversold: 'No oversold names right now (RSI below 40 across the tracked universe).',
     overbought: 'No overbought names right now (RSI above 60 across the tracked universe).',
     highRisk: 'No names flagged High risk in this scan.',
@@ -242,14 +240,11 @@ export function ScanTabs() {
               Scan the universe
             </h2>
             <p className="mt-1 text-sm text-muted-foreground">
-              {snapshot.refreshFailed || snapshot.isStale
-                ? 'Last available snapshot across the tracked universe.'
-                : 'Live snapshot across the tracked universe.'}
+              Daily market moves across the tracked universe.
             </p>
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-3">
-          <SnapshotStatus compact />
           <Link href="/stocks" className="text-sm font-medium text-primary hover:underline">
             Full directory →
           </Link>
@@ -257,8 +252,8 @@ export function ScanTabs() {
       </div>
 
       <p className="mt-3 text-xs text-muted-foreground">
-        One snapshot, four views: {scan.movers.length} biggest movers · {scan.oversold.length} oversold (RSI below
-        40) · {scan.overbought.length} overbought (RSI above 60) · {scan.highRisk.length} high-risk.
+        Four views: {scan.movers.length} biggest movers · {scan.oversold.length} oversold (RSI below 40) ·{' '}
+        {scan.overbought.length} overbought (RSI above 60) · {scan.highRisk.length} high-risk.
       </p>
 
       <div

@@ -62,7 +62,7 @@ export function DisagreementSection({ cards }: { cards: DisagreeCardData[] }) {
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
             Trend, news sentiment and the 10-day model don’t always point the same way — these cards show where
-            they diverge in the current snapshot.
+            they diverge.
           </p>
         </div>
       </div>

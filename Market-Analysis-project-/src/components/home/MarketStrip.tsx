@@ -1,5 +1,5 @@
 import { Sparkline } from '@/components/home/Sparkline';
-import { formatIndex, formatPct, formatUpdated, changeTone } from '@/components/home/format';
+import { formatIndex, formatPct, changeTone } from '@/components/home/format';
 import type { IndexQuote, MarketStatusView } from '@/lib/home-data';
 
 function statusDot(status: string): string {
@@ -28,15 +28,10 @@ function fmtWhen(value: string | null): string | null {
 export function MarketStrip({
   indexes,
   status,
-  updatedMinutesAgo,
-  indicesDelayed,
 }: {
   indexes: IndexQuote[];
   status: MarketStatusView;
-  updatedMinutesAgo: number | null;
-  indicesDelayed: boolean;
 }) {
-  const updated = formatUpdated(updatedMinutesAgo);
   const nextOpen = status.source === 'backend' ? fmtWhen(status.next_open) : null;
 
   return (
@@ -85,7 +80,6 @@ export function MarketStrip({
                 Latest close
               </span>
             )}
-            {updated && <span>{updated}</span>}
           </div>
         </div>
       </div>

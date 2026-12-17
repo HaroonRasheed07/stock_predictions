@@ -7,7 +7,6 @@ import { StockSearch } from '@/components/common/StockSearch';
 import { MarketStrip } from '@/components/home/MarketStrip';
 import { HeroBriefCard } from '@/components/home/HeroBriefCard';
 import { FeatureBar } from '@/components/home/FeatureBar';
-import { MarketRead } from '@/components/home/MarketRead';
 import { DisagreementSection } from '@/components/home/DisagreementSection';
 import { ScanTabs } from '@/components/home/ScanTabs';
 import { Heatmap } from '@/components/home/Heatmap';
@@ -65,8 +64,6 @@ export default async function Home() {
       <MarketStrip
         indexes={home.indexes}
         status={home.status}
-        updatedMinutesAgo={home.updatedMinutesAgo}
-        indicesDelayed={home.indicesDelayed}
       />
 
       {/* 2. Hero — heading, primary search, brief card + price chart */}
@@ -102,19 +99,13 @@ export default async function Home() {
       <FeatureBar />
 
       <MarketSnapshotProvider initial={home.marketSnapshot}>
-        {/* 4. Today's market read */}
-        <MarketRead
-          disagreeCount={home.disagreements.length}
-          modelAvailable={home.modelAvailable}
-        />
-
-        {/* 5. Disagreement cards */}
+        {/* 4. Disagreement cards */}
         <DisagreementSection cards={home.disagreements} />
 
-        {/* 6. Scan tabs */}
+        {/* 5. Scan tabs */}
         <ScanTabs />
 
-        {/* 7. Heatmap */}
+        {/* 6. Heatmap */}
         <Heatmap />
       </MarketSnapshotProvider>
       <section aria-label="Stock directory" className="container mx-auto -mt-4 pb-6">
