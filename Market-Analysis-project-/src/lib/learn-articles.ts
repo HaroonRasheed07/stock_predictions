@@ -362,13 +362,13 @@ const articles: Record<string, LearnArticle> = {
   },
   'what-is-atr': {
     slug: 'what-is-atr',
-    title: 'What Is ATR? Average True Range Explained',
-    description: 'Learn what ATR (Average True Range) means, how ATR(14) is calculated, how to interpret ATR levels, and how traders use it to understand stock volatility.',
-    h1: 'What Is ATR? Average True Range Explained',
+    title: 'What Is Average True Range (ATR)? Formula & Trading Guide',
+    description: 'Learn the Average True Range (ATR) formula, how ATR(14) is calculated, how to interpret ATR levels, and how ATR can inform stop-loss and position-sizing decisions.',
+    h1: 'What Is Average True Range (ATR)? Formula & Trading Guide',
     publishedAt: '2026-02-05',
-    updatedAt: '2026-12-03',
+    updatedAt: '2026-12-19',
     author: 'Haroon Rasheed',
-    readingTime: '11 min',
+    readingTime: '12 min',
     tags: ['ATR', 'average true range', 'volatility', 'technical indicators'],
     relatedTickers: ['TSLA', 'NVDA', 'AAPL'],
     relatedArticles: ['how-to-use-atr-stop-loss-position-sizing', 'what-are-bollinger-bands', 'what-is-stock-volatility', 'how-to-analyze-stock-risk', 'what-is-technical-analysis'],
@@ -388,36 +388,38 @@ const articles: Record<string, LearnArticle> = {
       { href: '/learn/how-to-use-atr-stop-loss-position-sizing', label: 'How to Use ATR for Stop-Loss Placement and Position Sizing' },
     ],
     content: {
-      intro: 'Average True Range (ATR) is a technical analysis indicator developed by J. Welles Wilder Jr. that measures market volatility based on the magnitude of price ranges. ATR does not indicate whether a stock will rise or fall; it helps traders understand how much a stock is typically moving. A higher ATR means larger recent price swings, while a lower ATR means smaller recent swings.',
+      intro: 'Average True Range (ATR) is a technical-analysis indicator developed by J. Welles Wilder Jr. that measures the typical magnitude of a stock’s price movement over a selected number of periods. ATR includes opening gaps and is expressed in the stock’s price unit, such as dollars per trading day.',
       introParagraphs: [
-        'Because ATR uses High, Low and previous close data, it includes overnight gaps that a simple high-minus-low calculation can miss. It is backward-looking, so it describes recent volatility rather than predicting the next market move.',
+        'Stock traders use ATR to describe recent volatility and to adapt stop distances or position size to market conditions. ATR does not predict the next day’s move, identify whether price is likely to rise or fall, or guarantee that a stop-loss order will execute at its planned price.',
+        'The indicator is backward-looking: it describes recent True Range readings rather than a forecast of future volatility.',
       ],
       sections: [
         {
-          heading: 'What Volatility and True Range Measure',
-          content: 'In stock trading, volatility describes how much a price changes over a given period. It is distinct from direction: a stock can be highly volatile while ending a period with little net change.',
+          heading: 'What ATR Measures',
+          content: 'In stock trading, volatility describes how much price moves over a given period. Volatility is distinct from direction: a stock can have large swings while ending the period with little net change.',
           paragraphs: [
-            'A basic high-low range is sometimes misleading. If a stock closes at $100 and opens the next day at $106, the gap occurs before the next session’s normal trading range begins. ATR uses the previous close to capture that gap and the current intraday range.',
+            'A basic high-minus-low range misses part of the movement when a stock gaps at the open. ATR uses the current high, current low and previous close so a gap is included in the True Range calculation.',
+            'Read ATR as a measure of movement size, not a prediction of direction or a complete measure of investment risk.',
           ],
           subsections: [
             { heading: 'Why ATR is not a directional signal', content: 'ATR increases when the difference between highs and lows or from the previous close becomes larger, regardless of whether price ends up or down. It cannot identify a bullish or bearish trend by itself.' },
           ],
         },
         {
-          heading: 'True Range Formula',
+          heading: 'True Range and ATR Formula',
           content: 'For each trading period, True Range (TR) is the greatest of these three values:',
           blocks: [
             { type: 'p', text: '**TR = max(High − Low, |High − Previous Close|, |Low − Previous Close|)**' },
             { type: 'list', items: [
               '**High − Low:** the stock’s full trading range for the current period.',
-              '**|High − Previous Close|:** captures an upward gap from the prior close.',
-              '**|Low − Previous Close|:** captures a downward gap from the prior close.',
+              '**|High − Previous Close|:** captures movement from the prior close to the current high, including an upward gap.',
+              '**|Low − Previous Close|:** captures movement from the prior close to the current low, including a downward gap.',
             ] },
           ],
           subsections: [
             {
               heading: 'Worked True Range example (illustrative)',
-              content: 'Assume a stock closes at $100, then trades with a high of $104 and a low of $101. The previous close is $100.',
+              content: 'Assume the previous close was $100. On the next trading day, the stock high is $104 and the low is $101.',
               table: {
                 headers: ['Component', 'Calculation', 'Result'],
                 rows: [
@@ -430,19 +432,22 @@ const articles: Record<string, LearnArticle> = {
               afterList: 'The True Range is $4.00 because the gap from the previous close to the $104 high is the largest candidate. All figures are hypothetical.',
             },
           ],
+          paragraphs: [
+            'After calculating True Range for multiple periods, ATR is the average or smoothed result over the selected period count. ATR(14) uses 14 periods, so a daily ATR uses 14 trading days and an hourly ATR uses 14 hourly bars.',
+          ],
         },
         {
           heading: 'ATR(14) and Wilder Smoothing',
-          content: 'ATR(14) means that ATR is calculated using 14 periods, such as 14 trading days for a daily chart or 14 intraday bars for an hourly chart. Wilder’s original method initializes ATR and then recursively smooths it:',
+          content: 'ATR(14) is popular because 14 periods provide a moderate sample of recent movement without being dominated by either one session or a very long history. Wilder’s original ATR smoothing method initializes ATR and then recursively updates it:',
           paragraphs: [
-            '**Today’s Wilder ATR = (Yesterday’s ATR × 13 + Today’s True Range) ÷ 14.** The oldest reading never disappears completely, and recent values receive more weight, although initialization details and software conventions can differ.',
-            'A simple moving average is different: it divides the sum of the latest 14 True Range values by 14 and removes the oldest value as a new value arrives. It treats every included period equally.',
-            'The StockVantex backend calculates ATR from a daily OHLCV series and uses the 14-period simple rolling mean of True Range. It does not use Wilder’s recursive smoothing for ATR. The calculation is documented on the [StockVantex methodology page](/methodology).',
+            '**Today’s Wilder ATR = (Yesterday’s ATR × 13 + Today’s True Range) ÷ 14.** Older readings remain influential through the recursive process, so the resulting series smooths changes over time.',
+            'A simple moving average is different: it adds the latest 14 True Range values and divides by 14. As a new period arrives, the oldest period is removed. Every included period receives equal weight.',
+            'The StockVantex backend calculates ATR from a daily OHLCV series using the 14-period simple rolling mean of True Range. It does not use Wilder’s recursive smoothing for ATR. The calculation is documented on the [StockVantex methodology page](/methodology).',
           ],
         },
         {
           heading: 'How to Interpret ATR Levels',
-          content: 'An ATR level is meaningful mainly in context. A rising ATR indicates that recent True Range values are becoming larger; a falling ATR indicates that ranges are becoming smaller.',
+          content: 'An ATR level is meaningful mainly in context. There is no universal “good” or “bad” value because ATR is measured in dollars or another price unit and naturally varies by share price, company, timeframe and market conditions.',
           visual: 'volatility',
           table: {
             headers: ['Reading', 'What it means', 'Possible context'],
@@ -454,39 +459,40 @@ const articles: Record<string, LearnArticle> = {
             ],
           },
           paragraphs: [
-            'There is no universal good or bad ATR value. Raw ATR is expressed in the security’s price unit, so $3 may be high for a $30 stock but small for a $300 stock. Compare each reading with the same stock’s recent history, not with an arbitrary threshold.',
-            '**Hypothetical example:** Over 14 trading days, a stable stock averages $1.20 in True Range while another period averages $0.70. The first period shows relatively wider swings. The comparison is only meaningful for the same instrument and timeframe.',
+            '**Hypothetical example:** A stock trades at $100 and has a 14-day ATR of $2. That means recent average True Range is $2 per period. It is a historical $2 movement range, not a promise that the next close will rise or fall by $2 or that tomorrow’s high-low range will exactly equal $2.',
+            'If the same stock normally trades at $0.70 ATR and then reaches $2, it may indicate a meaningful increase in recent volatility. If $2 is normal for that stock, it is not unusually active. Compare ATR with the same security’s historical readings and the same timeframe rather than an arbitrary universal threshold.',
           ],
         },
         {
           heading: 'ATR Percentage (ATR%)',
-          content: 'ATR percentage, or ATR%, expresses raw ATR as a share of the current stock price:',
+          content: 'ATR percentage, or ATR%, expresses raw ATR as a share of the current stock price. This normalized measure is useful when comparing differently priced securities:',
           blocks: [
             { type: 'p', text: '**ATR% = (ATR ÷ Current Stock Price) × 100**' },
             { type: 'table', headers: ['Hypothetical stock', 'ATR', 'Current price', 'ATR%'], rows: [
-              ['Stock A', '$0.05', '$5.00', '(0.05 ÷ 5) × 100 = 1.0%'],
-              ['Stock B', '$4.00', '$200.00', '(4 ÷ 200) × 100 = 2.0%'],
+              ['Stock A', '$1.50', '$50.00', '($1.50 ÷ $50) × 100 = 3.0%'],
+              ['Stock B', '$4.00', '$200.00', '($4.00 ÷ $200) × 100 = 2.0%'],
             ] },
-            { type: 'p', text: 'Stock B has a much larger dollar ATR, but its ATR% is twice that of Stock A. ATR% is therefore a relative volatility measure that helps compare securities with different share prices. It does not by itself indicate investment quality or eliminate fundamental or market risk.' },
+            { type: 'p', text: 'Stock B has a larger raw ATR because each dollar move is larger in absolute terms, but Stock A moves 3.0% of its price versus 2.0% for Stock B. The normalized measure gives a better relative comparison; it still does not indicate investment quality or eliminate other risks.' },
           ],
         },
         {
           heading: 'High ATR and Low ATR Stocks',
           content: 'A high ATR stock has relatively large recent ranges or gaps for its own price and timeframe. A low ATR stock has relatively small recent ranges. These labels are comparative, not permanent classifications.',
           subsections: [
-            { heading: 'Why high ATR is not automatically better', content: 'A high ATR can create larger opportunities and larger losses. It may suit a strategy that expects rapid moves, but it can also produce whipsaw behavior and slippage.' },
-            { heading: 'Why low ATR is not automatically safer', content: 'Low ATR indicates small recent fluctuations, not an absence of risk. A quiet stock can still gap sharply, fall after earnings or news, or become volatile when market conditions change.' },
-            { heading: 'How to compare stocks', content: 'Compare ATR% with the stock price, the same timeframe, recent historical readings and the intended holding period. A trader’s risk tolerance and strategy should determine whether an observed volatility level is appropriate.' },
+            { heading: 'Why high ATR is not automatically better', content: 'A high ATR can accompany large opportunities and larger losses. It may suit a strategy designed for rapid moves, but it can also produce whipsaw behavior, wider stop distances and execution slippage.' },
+            { heading: 'Why low ATR is not automatically safer', content: 'Low ATR indicates small recent fluctuations, not an absence of risk. A quiet stock can gap sharply after earnings or news, and can become volatile when market conditions change.' },
+            { heading: 'How to compare stocks', content: 'Compare raw ATR within the same stock and use ATR% when comparing different share prices. Also match the timeframe and intended holding period. A trader’s risk tolerance and strategy determine whether an observed volatility level is appropriate.' },
           ],
         },
         {
           heading: 'How Traders Use ATR',
           content: 'ATR is used to describe volatility and inform risk decisions rather than produce buy or sell directions.',
           subsections: [
-            { heading: 'Volatility assessment', content: 'Traders compare current ATR with earlier readings or other market conditions to judge whether ranges are expanding or contracting. [Stock volatility](/learn/what-is-stock-volatility) provides broader context.' },
+            { heading: 'Volatility assessment and market conditions', content: 'Traders compare current ATR with earlier readings or other market conditions to judge whether ranges are expanding or contracting. A rising ATR may show volatility increasing; a falling ATR may show it easing. [Stock volatility](/learn/what-is-stock-volatility) provides broader context.' },
             { heading: 'Stop-loss distance', content: 'A stop-loss may be placed at a multiple of ATR from an entry level, but the chosen multiple and market direction require an independent strategy. ATR-based stops can adapt to changing ranges; they do not guarantee execution at the intended price during gaps or fast markets.' },
-            { heading: 'Position sizing', content: 'Higher recent volatility may require fewer shares to keep the same dollar risk, while lower volatility may allow a larger size. The complete calculation and worked example are explained in the [ATR stop-loss and position-sizing guide](/learn/how-to-use-atr-stop-loss-position-sizing).' },
-            { heading: 'Historical comparison', content: 'An ATR reading can be compared with its prior range to identify whether a stock is unusually calm or active. Because “usual” differs by stock and timeframe, historical baselines should be instrument-specific.' },
+            { heading: 'Position sizing with a worked example', content: 'Higher recent volatility may require fewer shares to keep the same dollar risk, while lower volatility may allow a larger size. In this hypothetical example, an account has $10,000 and the trader risks 1% ($100). Entry is $50, ATR is $2.50, and the chosen stop distance is 1.5 × ATR: $2.50 × 1.5 = $3.75. The long stop is $50 − $3.75 = $46.25. Whole shares are $100 ÷ $3.75 = 26.67, rounded down to 26 shares. The planned dollar risk is 26 × $3.75 = $97.50. This is a planning example, not a universal rule or recommendation.' },
+            { heading: 'Volatility-aware trade management', content: 'ATR can help a trader revisit stop distance and position size when a stock becomes more active or quiet. Replacing an original stop simply because volatility rises can expose a position to additional risk, so adjustments should follow a predefined process.' },
+            { heading: 'Comparing volatility across stocks', content: 'Historical ATR readings should be compared for the same instrument and timeframe. ATR% can supplement that analysis when screening different-priced stocks. Neither measure replaces earnings, liquidity, catalyst or [stock risk analysis](/learn/how-to-analyze-stock-risk).' },
           ],
         },
         {
@@ -495,11 +501,12 @@ const articles: Record<string, LearnArticle> = {
           list: {
             items: [
               'ATR is backward-looking and does not predict future volatility or price direction.',
-              'Raw ATR values are not directly comparable across differently priced securities; use ATR% for a relative comparison.',
               'ATR should not be used as a standalone buy or sell signal.',
-              'A stop-loss based on ATR does not eliminate risk and may not execute at the calculated price.',
+              'Historical volatility does not guarantee future volatility, and ATR values differ across securities and timeframes.',
+              'Gaps, earnings, news and market events can change ATR significantly.',
+              'A stop-loss based on ATR does not eliminate risk and may not execute at the calculated price. Gaps, slippage, liquidity and transaction costs can increase actual losses.',
               'ATR can lag abrupt changes because it is calculated from an averaging window.',
-              'Applying a daily ATR reading to an intraday chart—or an intraday reading to a weekly chart—requires careful timeframe context.',
+              'Raw ATR values are not directly comparable across differently priced securities; use ATR% for a relative comparison.',
             ],
           },
         },
@@ -517,12 +524,11 @@ const articles: Record<string, LearnArticle> = {
         { question: 'What does ATR stand for?', answer: 'ATR stands for Average True Range.' },
         { question: 'What is ATR in trading?', answer: 'ATR is a volatility indicator that averages True Range over a selected number of periods. It shows the typical magnitude of price movement, including gaps, without predicting direction.' },
         { question: 'What does ATR(14) mean?', answer: 'ATR(14) means the Average True Range is calculated over 14 periods. On a daily chart this is usually 14 trading days; on an intraday chart it is 14 bars of the chosen interval.' },
-        { question: 'What is a good ATR value?', answer: 'No ATR value is universally good. Whether a reading is high or low depends on the stock price, instrument, timeframe and the stock’s historical range. Compare ATR with the same security’s recent values and use ATR% for cross-stock comparisons.' },
+        { question: 'How is Average True Range calculated?', answer: 'Calculate True Range for each period as the largest of: high minus low, absolute high minus previous close, or absolute low minus previous close. ATR is then the simple rolling average or Wilder-smoothed average of those True Range values over the chosen period count.' },
         { question: 'What does a high ATR mean?', answer: 'A high ATR means the security has recently moved by larger ranges or gaps. It can indicate more active or turbulent conditions, but it does not say whether price will rise or fall.' },
         { question: 'What does a low ATR mean?', answer: 'A low ATR means the security has recently moved in smaller ranges or gaps. It can indicate quiet or consolidating conditions, but it does not guarantee safety or a future breakout.' },
-        { question: 'Is ATR a bullish or bearish indicator?', answer: 'No. ATR is volatility-based and has no inherent bullish or bearish direction. Directional indicators or market context are needed for a directional view.' },
-        { question: 'How is ATR calculated?', answer: 'First calculate True Range for each period, then average those True Range values over the selected period count. StockVantex uses the 14-period simple rolling mean of daily True Range.' },
-        { question: 'What is the difference between ATR and ATR%?', answer: 'ATR is a raw price-unit value. ATR% divides ATR by the current stock price and multiplies by 100, making relative volatility easier to compare across differently priced securities.' },
+        { question: 'Is a higher ATR better?', answer: 'No. A higher ATR is not inherently better or worse. It means recent price movements are larger, which may create wider opportunity but also greater loss potential and execution risk.' },
+        { question: 'Does ATR predict price direction?', answer: 'No. ATR measures the magnitude of recent movement but has no bullish or bearish direction. Directional indicators and market context are needed for a directional view.' },
         { question: 'How do traders use ATR for risk management?', answer: 'Traders may use ATR to assess volatility, set an adaptive stop distance or adjust position size. ATR can inform risk decisions, but it cannot remove risk or guarantee a stop-loss execution price.' },
       ],
     },
